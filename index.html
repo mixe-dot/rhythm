@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rhythm</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0F2E;--bg2:#0E1438;--card:rgba(26,32,84,.70);--ink:#F1F2FF;--mute:#AAB0E0;--line:#2E377E;--soft:#232B6B;
+  --time:#33D6CC;--time-2:#7DEBE4;--sport:#52C8EA;--citit:#B08CFF;--teme:#8EA2FF;--treburi:#E98BDA;
+  --bad:#FF8A92;--ok:#5FDDAA;--onacc:#04201F;
+  --glass:rgba(20,26,72,.72);--glass-edge:rgba(255,255,255,.14);--glass-top:rgba(255,255,255,.18);
+  --r-lg:24px;--r-md:18px;--r-sm:14px;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 34px -20px rgba(0,0,0,.8);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A0F2E;--bg2:#0E1438;--card:rgba(26,32,84,.70);--ink:#F1F2FF;--mute:#AAB0E0;--line:#2E377E;--soft:#232B6B;
+  --time:#33D6CC;--time-2:#7DEBE4;--sport:#52C8EA;--citit:#B08CFF;--teme:#8EA2FF;--treburi:#E98BDA;
+  --bad:#FF8A92;--ok:#5FDDAA;--onacc:#04201F;
+  --glass:rgba(20,26,72,.72);--glass-edge:rgba(255,255,255,.14);--glass-top:rgba(255,255,255,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 34px -20px rgba(0,0,0,.8)
+}}
+:root[data-theme="dark"]{
+  --bg:#0A0F2E;--bg2:#0E1438;--card:rgba(26,32,84,.70);--ink:#F1F2FF;--mute:#AAB0E0;--line:#2E377E;--soft:#232B6B;
+  --time:#33D6CC;--time-2:#7DEBE4;--sport:#52C8EA;--citit:#B08CFF;--teme:#8EA2FF;--treburi:#E98BDA;
+  --bad:#FF8A92;--ok:#5FDDAA;--onacc:#04201F;
+  --glass:rgba(20,26,72,.72);--glass-edge:rgba(255,255,255,.14);--glass-top:rgba(255,255,255,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 34px -20px rgba(0,0,0,.8)
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--bg);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:460px;margin:0 auto;padding:22px 18px 136px}
+@media (min-width:720px){main{max-width:680px;padding:36px 28px 144px}}
+[hidden]{display:none!important}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--time);outline-offset:2px}
+
+h1{font-size:25px;font-weight:800;margin:0;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--ink);letter-spacing:-.005em}
+h3{letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px;line-height:1.45}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px;text-align:center}
+
+/* Header */
+.hero{display:flex;align-items:center;gap:14px;margin:2px 0 16px}
+.mascot{width:58px;height:58px;border-radius:20px;flex:none;display:grid;place-items:center;font-size:30px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--citit) 22%,var(--card)),color-mix(in srgb,var(--time) 14%,var(--card)));
+  box-shadow:var(--shadow)}
+.cheer{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:11px 15px;margin:0 0 16px;font-weight:700;font-size:15px;box-shadow:var(--shadow);line-height:1.4}
+.cheer:empty{display:none}
+
+/* Surfaces */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:4px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.help{margin:12px 0;padding:14px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--teme) 9%,var(--card));border:1px solid color-mix(in srgb,var(--teme) 32%,transparent)}
+.help h3{margin:0 0 6px;font-size:15px}
+.help p{margin:0;white-space:pre-wrap;font-size:15px}
+
+/* Timer */
+.ringwrap{position:relative;width:212px;height:212px;margin:6px auto 12px}
+.ringwrap svg{transform:rotate(-90deg);overflow:visible}
+.ringwrap circle{stroke-width:8}
+.locked #arc{stroke:var(--bad)}
+.ringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.big{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.locked .big{color:var(--bad)}
+
+/* Choice chips */
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-sm);padding:12px 10px;font-weight:700;cursor:pointer;text-align:center;
+  box-shadow:0 1px 0 var(--line);
+  transition:transform .16s var(--ease),border-color .2s,background-color .2s,box-shadow .2s}
+.chip small{display:block;font-weight:600;color:var(--mute);font-size:12px;margin-top:2px}
+@media (hover:hover){.chip:hover:not([disabled]){border-color:color-mix(in srgb,var(--ac,var(--time)) 45%,var(--line))}}
+.chip[aria-pressed="true"]{border-color:var(--ac,var(--time));background:color-mix(in srgb,var(--ac,var(--time)) 12%,var(--card));box-shadow:inset 0 0 0 1px var(--ac,var(--time))}
+.chip:active:not([disabled]){transform:scale(.97)}
+.chip[disabled]{opacity:.45;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.opts .chip{padding:9px 14px;border-radius:12px;font-size:14px}
+
+/* Inputs */
+.field{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:var(--card);color:var(--ink);resize:vertical;transition:border-color .2s,box-shadow .2s}
+.field:focus{outline:none;border-color:var(--time);box-shadow:0 0 0 4px color-mix(in srgb,var(--time) 18%,transparent)}
+input.pin{width:100%;font-weight:800;font-size:28px;letter-spacing:.5em;text-align:center;padding:12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.step{display:flex;align-items:center;justify-content:space-between;margin:16px 0}
+.step b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s var(--ease),background-color .2s}
+.step button:hover{background:var(--soft)}
+.step button:active{transform:scale(.92)}
+
+/* Buttons */
+.cta{display:block;width:100%;min-height:50px;border:0;border-radius:var(--r-sm);background:var(--time);color:var(--onacc);font-weight:800;font-size:16px;padding:14px 18px;cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:transform .15s var(--ease),filter .2s,box-shadow .2s}
+.cta:hover:not([disabled]){filter:brightness(1.05)}
+.cta:active:not([disabled]){transform:scale(.98)}
+.cta.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700;box-shadow:var(--shadow)}
+.cta.alt:hover:not([disabled]){background:var(--soft);filter:none}
+.cta[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s var(--ease),background-color .2s}
+.mini:hover{background:var(--soft)}
+.mini:active{transform:scale(.95)}
+.mini.go{background:var(--ok);border-color:var(--ok);color:var(--onacc)}
+.mini.go:hover{background:var(--ok);filter:brightness(1.06)}
+.acts{display:flex;flex-direction:column;gap:6px}
+.set{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:10px;border-top:1px solid var(--line)}
+.set:first-child{border-top:0}
+.set .ctl{display:flex;align-items:center;gap:8px}
+.set .ctl button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;line-height:1;cursor:pointer;transition:transform .15s var(--ease),background-color .2s}
+.set .ctl button:hover{background:var(--soft)}
+.set .ctl button:active{transform:scale(.92)}
+.set .ctl span{min-width:58px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:var(--soft);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.pill.no{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,transparent)}
+.pill.hp{color:var(--citit);border-color:color-mix(in srgb,var(--citit) 45%,transparent);background:color-mix(in srgb,var(--citit) 8%,var(--card))}
+
+/* Quiz */
+.qopt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-sm);padding:13px 15px;margin-bottom:8px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s var(--ease),border-color .2s,background-color .2s}
+@media (hover:hover){.qopt:hover:not([disabled]){border-color:color-mix(in srgb,var(--teme) 50%,var(--line))}}
+.qopt:active:not([disabled]){transform:scale(.985)}
+.qopt[disabled]{cursor:default}
+.qopt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--card));animation:pop .42s var(--ease)}
+.qopt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));animation:nudge .36s var(--ease)}
+
+/* Progress and badges */
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--time);transition:width .6s var(--ease)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{text-align:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 4px;font-size:13px;font-weight:700;background:var(--card);transition:transform .2s var(--ease)}
+.badge span{display:block;font-size:28px;margin-bottom:2px}
+.badge.off{opacity:.38;filter:grayscale(1)}
+@media (hover:hover){.badge:not(.off):hover{transform:translateY(-2px)}}
+
+/* Parent: collapsible */
+details.more{margin-bottom:14px}
+details.more>summary{cursor:pointer;font-weight:700;padding:15px 18px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);margin-bottom:14px;list-style:none;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;transition:background-color .2s}
+details.more>summary:hover{background:var(--soft)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font-size:20px;line-height:1;color:var(--mute);transition:transform .25s var(--ease)}
+details.more[open]>summary::after{transform:rotate(45deg)}
+details.more[open]>summary{color:var(--mute)}
+
+/* Chat */
+.chat{margin:12px 0;max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.bub{max-width:86%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.bub.bot{background:var(--soft);border-bottom-left-radius:6px;align-self:flex-start}
+.bub.me{background:var(--time);color:var(--onacc);border-bottom-right-radius:6px;align-self:flex-end}
+.cbar{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .35s var(--ease);max-width:90%;text-align:center;box-shadow:0 12px 30px -12px rgba(0,0,0,.45);z-index:6}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Liquid Glass navigation */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:460px;
+  display:flex;padding:6px;border-radius:30px;z-index:5;isolation:isolate;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);
+  border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-top),inset 0 -1px 0 rgba(255,255,255,.12),0 1px 2px rgba(21,27,63,.08),0 18px 40px -16px rgba(21,27,63,.35)}
+.tabs::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(115deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 68%,rgba(255,255,255,.18) 100%)}
+.tabs::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 4);border-radius:24px;z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.74));
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.7),0 8px 20px -6px color-mix(in srgb,var(--time) 50%,transparent),0 2px 6px rgba(21,27,63,.08);
+  transform:translateX(calc(var(--i,0) * 100%));
+  transition:transform .5s cubic-bezier(.34,1.3,.5,1)}
+.tabs button{position:relative;z-index:1;flex:1;min-width:0;border:0;background:transparent;color:var(--mute);font-weight:700;font-size:12px;padding:8px 0 7px;border-radius:24px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:color .3s var(--ease),transform .2s var(--ease)}
+.tabs .ico{width:26px;height:26px;display:grid;place-items:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.tabs .lbl{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:.01em;line-height:1.2}
+.tabs button:active{transform:scale(.92)}
+.tabs button[aria-current="page"]{color:var(--ink)}
+.tabs button[aria-current="page"] .lbl{font-weight:800}
+.tabs button[aria-current="page"] .ico{color:var(--time);transform:translateY(-2px) scale(1.08)}
+@media (hover:hover){.tabs button:hover:not([aria-current="page"]){color:var(--ink)}.tabs button:hover .ico{transform:translateY(-1px)}}
+:root[data-theme="dark"] .tabs::before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs::before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1))}}
+
+body[data-page="par"] .cheer,body[data-page="push"] .cheer,body[data-page="act"] .cheer,body[data-page="acces"] .cheer,body[data-page="chat"] .cheer{display:none}
+
+/* Push-up tracker */
+.pushcam{position:relative;width:100%;aspect-ratio:3/4;max-height:64vh;margin:0 auto 14px;border-radius:var(--r-lg);overflow:hidden;background:#0D1130;box-shadow:var(--shadow)}
+.pushcam video,.pushcam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pushcam.mirror video,.pushcam.mirror canvas{transform:scaleX(-1)}
+.pushcal{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 14px;border-radius:var(--r-sm);background:rgba(13,17,48,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-weight:700;font-size:14px}
+.pushcal .track{height:6px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:8px;overflow:hidden}
+.pushcal .track b{display:block;height:100%;width:0;background:#7AE6E1;border-radius:99px;transition:width .2s linear}
+.pushnum{font-size:88px;font-weight:800;line-height:1;letter-spacing:-.04em;text-align:center;font-variant-numeric:tabular-nums;margin:4px 0}
+.pushnum.bump{animation:bump .45s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.pushlbl{text-align:center;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--mute)}
+.pushfb{min-height:46px;text-align:center;font-weight:700;font-size:16px;margin:8px 0 12px;line-height:1.4}
+.pushctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.pushctl .mini{display:inline-flex;align-items:center;gap:6px}
+.pushctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pushsetup li{margin:8px 0}
+body[data-page="push"] .cheer{display:none}
+
+/* Automation hub (prototype) */
+.au-hero{position:relative;overflow:hidden;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--citit) 12%,var(--card)),color-mix(in srgb,var(--time) 9%,var(--card)) 45%,var(--card) 80%);
+  border-color:color-mix(in srgb,var(--time) 26%,var(--line))}
+.au-hero::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%);opacity:.55}
+.au-hero>*{position:relative}
+.au-top{display:flex;align-items:center;gap:12px}
+.au-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--time);
+  background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 var(--glass-top),var(--shadow)}
+.au-ico svg,.au-item .ai svg,.au-h-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.au-status{display:flex;align-items:center;gap:8px;margin:14px 0 10px;font-size:15px}
+.au-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent);transition:background-color .3s,box-shadow .3s}
+.au-paused .au-dot{background:var(--mute);box-shadow:0 0 0 4px color-mix(in srgb,var(--mute) 15%,transparent)}
+.au-note{font-size:13px;line-height:1.45;color:var(--mute);padding:10px 12px;border-radius:var(--r-sm);background:var(--glass);border:1px solid var(--glass-edge)}
+.tg{position:relative;width:52px;height:32px;border-radius:99px;border:1px solid var(--line);flex:none;cursor:pointer;padding:0;
+  background:var(--soft);box-shadow:inset 0 1px 3px rgba(0,0,0,.08);transition:background-color .3s var(--ease),border-color .3s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(180deg,#fff,#F1F1F4);box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(21,27,63,.22),0 0 0 .5px rgba(21,27,63,.06);
+  transition:transform .38s cubic-bezier(.34,1.45,.5,1)}
+.tg[aria-checked="true"]{background:var(--time);border-color:var(--time)}
+.tg[aria-checked="true"]::after{transform:translateX(20px)}
+.tg:active::after{width:28px}
+.tg[aria-checked="true"]:active::after{transform:translateX(16px)}
+.tg[disabled]{opacity:.45;cursor:default}
+.au-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.au-sim{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.au-pulse{width:8px;height:8px;border-radius:50%;background:var(--time);animation:auPulse 1.8s ease-in-out infinite}
+@keyframes auPulse{50%{opacity:.25;transform:scale(.8)}}
+.au-now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.au-now b{font-size:20px;font-weight:800}
+.au-now-min{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;color:var(--time)}
+.au-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.au-stats small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.au-stats b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.au-tick{animation:auTick .5s var(--ease)}
+@keyframes auTick{0%{color:var(--time)}100%{color:inherit}}
+.au-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);transition:opacity .25s}
+.au-item:first-child{border-top:0;padding-top:2px}
+.au-item .ai{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--ac);
+  background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.au-item b{display:block;font-size:15px}
+.au-item .sub{font-size:13px}
+.au-item.off{opacity:.55}
+.au-ins{display:flex;gap:10px;padding:12px;border-radius:var(--r-sm);margin-bottom:8px;font-size:14px;line-height:1.45;
+  background:color-mix(in srgb,var(--ac,var(--teme)) 8%,var(--card));border:1px solid color-mix(in srgb,var(--ac,var(--teme)) 22%,var(--line));
+  animation:rise .4s var(--ease) both}
+.au-ins b{display:block;margin-bottom:2px}
+.au-ins .au-h-ico{color:var(--ac,var(--teme));flex:none;margin-top:1px}
+.au-hist{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.au-hist:first-child{border-top:0;padding-top:2px}
+.au-hist .au-h-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.au-hist .au-h-ico svg{width:18px;height:18px}
+.au-hist time{color:var(--mute);font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.au-set-h{font-weight:800;font-size:14px;margin-top:12px}
+#pg-act.au-paused #auLive,#pg-act.au-paused #auInsightsCard{opacity:.6}
+
+.st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.st-head h2{margin:0}
+.perm-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}
+.switch{position:relative;width:50px;height:30px;border-radius:99px;background:var(--line);flex:none;transition:background-color .25s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.switch.on{background:var(--ok)}
+.switch.on::after{transform:translateX(20px)}
+
+/* Onboarding */
+#howto{background:color-mix(in srgb,var(--citit) 7%,var(--card));border-color:color-mix(in srgb,var(--citit) 24%,var(--line))}
+.steps{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:1.5}
+.steps li{margin:6px 0}
+.steps li::marker{font-weight:800;color:var(--citit)}
+
+/* Motion */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.98)}55%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pg:not([hidden]){animation:pageIn .36s var(--ease) both}
+.pg:not([hidden])>.card{animation:rise .5s var(--ease) both}
+.pg:not([hidden])>.card:nth-child(2){animation-delay:.05s}
+.pg:not([hidden])>.card:nth-child(3){animation-delay:.09s}
+.pg:not([hidden])>.card:nth-child(4){animation-delay:.13s}
+.pg:not([hidden])>.card:nth-child(5){animation-delay:.17s}
+.pg:not([hidden])>.card:nth-child(n+6){animation-delay:.2s}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:50;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+/* Desktop and tablet: two columns on wide screens */
+@media (min-width:1000px){
+  main{max-width:940px}
+  .tabs{max-width:560px}
+  .pg:not([hidden]),#panel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+  .pg>*,#panel>*{min-width:0}
+  .pg>.card,#panel>.card{margin-bottom:18px}
+}
+
+
+/* Brand theme: dark blue, purple and turquoise */
+:root{color-scheme:dark}
+body{background-color:var(--bg);
+  background-image:
+    radial-gradient(760px 480px at -10% -8%,rgba(139,92,246,.38),transparent 62%),
+    radial-gradient(640px 460px at 112% 28%,rgba(51,214,204,.20),transparent 62%),
+    radial-gradient(820px 560px at 40% 118%,rgba(96,72,230,.34),transparent 62%),
+    linear-gradient(180deg,#0B1338 0%,#0A0F2E 48%,#130E3C 100%);
+  background-attachment:fixed}
+/* App bar */
+main{padding-top:0}
+.appbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 -18px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;
+  transition:background-color .3s var(--ease),border-color .3s,box-shadow .3s;border-bottom:1px solid transparent}
+.appbar.scrolled{background:rgba(12,17,52,.72);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border-bottom-color:rgba(160,170,255,.14);box-shadow:0 10px 30px -20px rgba(0,0,0,.8)}
+@media (min-width:720px){.appbar{margin:0 -28px;padding-left:28px;padding-right:28px}}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.appicon{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,#33D6CC 0%,#5E8DF2 52%,#8B6CF6 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(40,20,120,.25),0 6px 16px -6px rgba(91,110,246,.65)}
+.appicon svg{width:26px;height:26px;filter:drop-shadow(0 1px 1px rgba(20,10,80,.25))}
+.appicon.lg{width:46px;height:46px;border-radius:14px}
+.appicon.lg svg{width:31px;height:31px}
+.wordmark{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1;
+  background:linear-gradient(100deg,#F1F2FF 0%,#BDEFEA 45%,#C9B5FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.syncchip{display:inline-flex;align-items:center;gap:7px;flex:none;font-size:12px;font-weight:700;color:var(--mute);
+  padding:6px 11px 6px 9px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(160,170,255,.18)}
+.syncchip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.syncchip[data-state="ok"]::before{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.syncchip[data-state="wait"]::before{background:var(--sport);animation:auPulse 1.4s ease-in-out infinite}
+.syncchip[data-state="err"]::before{background:var(--bad)}
+.pagehead{margin:6px 2px 18px}
+.pagehead h1{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
+.pagehead .sub{margin-top:4px;font-size:15px}
+.pagehead.swap h1,.pagehead.swap .sub{animation:pageIn .35s var(--ease) both}
+.card,details.more>summary,.cheer{-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border-color:rgba(160,170,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow)}
+.cta{background:linear-gradient(120deg,#33D6CC 0%,#5FC4F0 55%,#8EA2FF 100%);color:var(--onacc)}
+.cta.alt{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(160,170,255,.22)}
+.cta.alt:hover:not([disabled]){background:rgba(255,255,255,.11)}
+.mini,.step button,.set .ctl button,.chip,.qopt,.field,input.pin{background:rgba(255,255,255,.05);border-color:rgba(160,170,255,.2)}
+.mini:hover,.step button:hover,.set .ctl button:hover{background:rgba(255,255,255,.1)}
+.mini.go{background:var(--ok);border-color:var(--ok);color:var(--onacc)}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--ac,var(--time)) 20%,transparent)}
+.bub.bot{background:rgba(255,255,255,.07)}
+.bar{background:rgba(255,255,255,.08)}
+.bar i{background:linear-gradient(90deg,#33D6CC,#B08CFF)}
+#arc{stroke:url(#ringGrad)}
+.locked #arc{stroke:var(--bad)}
+.pill{background:rgba(255,255,255,.06);border-color:rgba(160,170,255,.22)}
+.tabs{box-shadow:inset 0 1px 0 var(--glass-top),inset 0 -1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.3),0 18px 40px -16px rgba(0,0,0,.7)}
+.tabs::after{background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 68%,rgba(255,255,255,.06) 100%)}
+.tabs::before,:root[data-theme="dark"] .tabs::before{background:linear-gradient(180deg,rgba(125,235,228,.22),rgba(176,140,255,.16));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(125,235,228,.3),0 8px 22px -6px rgba(51,214,204,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs::before{background:linear-gradient(180deg,rgba(125,235,228,.22),rgba(176,140,255,.16))}}
+.toast{background:#F1F2FF;color:#0A0F2E}
+.au-hero{background:linear-gradient(150deg,rgba(176,140,255,.22),rgba(51,214,204,.12) 55%,var(--card) 90%);border-color:rgba(176,140,255,.3)}
+.au-hero::before{opacity:.12}
+.tg{background:rgba(255,255,255,.1);border-color:rgba(160,170,255,.25)}
+.tg[aria-checked="true"]{background:linear-gradient(120deg,#33D6CC,#8EA2FF);border-color:transparent}
+.au-note{background:rgba(255,255,255,.05);border-color:rgba(160,170,255,.18)}
+.au-ins{background:color-mix(in srgb,var(--ac,var(--teme)) 12%,transparent)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .conf{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="appbar" id="appbar">
+  <div class="brand"><span class="appicon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 9.2 6.6 4.6l5 2.7A10.4 10.4 0 0 1 16 6.4c1.6 0 3.1.3 4.4.9l5-2.7-1.6 4.6a10.6 10.6 0 0 1 2.7 7.1c0 6.4-4.7 11.2-10.5 11.2S5.5 22.7 5.5 16.3c0-2.7 1-5.2 2.7-7.1z"/><circle cx="11.7" cy="15.4" r="3.5"/><circle cx="20.3" cy="15.4" r="3.5"/><circle cx="11.7" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="20.3" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><path d="m14.6 19.8 1.4 1.7 1.4-1.7"/></svg></span><span class="wordmark">Rhythm</span></div>
+  <span class="syncchip" id="syncst" data-state="local" title="Doar pe acest dispozitiv">Local</span>
+</header>
+<div class="pagehead"><h1 id="pgTitle">Bună seara</h1><div class="sub" id="pgSub"></div></div>
+<div class="cheer" id="cheer" role="status"></div>
+
+<section class="pg" id="pg-home">
+  <div class="card" id="howto" hidden>
+    <h2>Cum câștigi timp de telefon</h2>
+    <ol class="steps">
+      <li>Alege o activitate: sport, lectură, teme sau treburi.</li>
+      <li>Părintele o confirmă și primești minutele.</li>
+      <li>Folosești telefonul. Minutele rămase apar mereu aici.</li>
+    </ol>
+  </div>
+  <div class="card" id="timecard">
+    <div class="ringwrap">
+      <svg width="200" height="200" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33D6CC"/><stop offset="1" stop-color="#B08CFF"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="9"/>
+        <circle id="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--time)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="0" style="transition:stroke-dashoffset .4s"/>
+      </svg>
+      <div class="ringtxt"><div class="big" id="left">60</div><div class="sub" id="leftsub">minute rămase azi</div></div>
+    </div>
+    <div class="sub" id="detail" style="margin-bottom:12px"></div>
+    <button class="cta" data-go="act" style="margin:0 0 6px">Deschide Automat</button>
+    <div class="grid4" id="apps" hidden></div><div class="sub" id="lockmsg" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card" id="locchild"><h2>📍 Locația mea</h2><div class="sub" id="locchildtxt" style="margin-bottom:10px"></div><button class="cta alt" id="locshare"></button></div>
+  <div class="card"><h2>Vrei minute în plus?</h2><div class="sub" style="margin-bottom:10px">Rezolvă un quiz și primești minute pentru fiecare răspuns corect.</div><button class="cta" data-go="quiz">Fă un quiz</button><button class="cta alt" data-go="act" style="margin-top:8px">Trimite o activitate</button></div>
+  <div class="card">
+    <h2>Cererile mele</h2>
+    <div id="mine"></div>
+  </div>
+  <button class="cta alt" data-go="prog" style="margin-top:6px">Vezi progresul și insignele</button>
+</section>
+
+<section class="pg" id="pg-act" hidden>
+  <div class="card au-hero" id="auHero">
+    <div class="au-top">
+      <div class="au-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></div>
+      <div class="grow"><h2 style="margin:0">Automatizare</h2><div class="sub" id="auStatusTxt"></div></div>
+      <button class="tg" id="auMaster" role="switch" aria-checked="true" aria-label="Automatizare pornită"></button>
+    </div>
+    <div class="au-status"><span class="au-dot" id="auDot"></span><b id="auStatus">Activă</b><span class="pill hp" style="margin-left:auto">Prototip</span></div>
+    <div class="au-note">Prototip: Rhythm simulează măsurarea automată, fără să introduci nimic. Un minut simulat trece la fiecare 15 secunde. Pe un telefon real, datele ar veni de la Android, prin „Acces la utilizare”.</div>
+  </div>
+
+  <div class="card" id="auLive">
+    <div class="au-head"><h2 style="margin:0">Acum</h2><span class="au-sim"><span class="au-pulse"></span>Simulare</span></div>
+    <div id="auLiveOn">
+      <div class="au-now"><span class="sub">Aplicația activă</span><b id="auNowApp">Se pornește…</b><span class="au-now-min" id="auNowMin"></span></div>
+      <div class="au-stats">
+        <div><small>Azi</small><b id="auToday">0 min</b></div>
+        <div><small>Față de medie</small><b id="auVsAvg">—</b></div>
+        <div><small>Limită</small><b id="auLimitTxt">1 h</b></div>
+      </div>
+      <div class="bar"><i id="auGoal" style="width:0"></i></div>
+    </div>
+    <div class="empty" id="auLiveOff" hidden></div>
+  </div>
+
+  <div class="card" id="auInsightsCard">
+    <h2>Observații</h2>
+    <div id="auInsights"></div>
+  </div>
+
+  <div class="card">
+    <h2>Sisteme automate</h2>
+    <div id="auItems"></div>
+  </div>
+
+  <div class="card">
+    <h2>Istoric detectat</h2>
+    <div id="auHist"></div>
+  </div>
+
+  <details class="more" id="auSettings"><summary>Setări automatizare</summary><div class="card">
+    <div class="set"><span>Limită zilnică<div class="sub">O stabilește părintele, din panoul lui.</div></span><b id="auLim">1 h</b></div>
+    <div class="au-set-h">Rapoarte</div>
+    <div class="opts" id="auRep" style="margin:6px 0 4px"></div>
+    <div class="au-set-h">Sensibilitate alerte</div>
+    <div class="opts" id="auSens" style="margin:6px 0 4px"></div>
+    <div class="sub" id="auSensTxt"></div>
+    <button class="cta alt" data-go="acces" style="margin-top:14px">Ce permisiuni ar fi necesare</button>
+  </div></details>
+
+  <details class="more" id="manualTools"><summary>Unelte manuale</summary>
+  <div class="card" id="quizEntry"><h2>Quiz</h2>
+    <div class="sub" style="margin-bottom:10px">Răspunde la întrebări și câștigă minute în plus.</div>
+    <button class="cta alt" data-go="quiz">Fă un quiz</button></div>
+  <div class="card" id="pushEntry"><h2>Flotări cu camera</h2>
+    <div class="sub" style="margin-bottom:10px">Telefonul numără flotările pentru tine, direct pe acest dispozitiv.</div>
+    <button class="cta alt" data-go="push">Deschide contorul de flotări</button></div><div class="card" id="form">
+    <h2>Ce ai făcut? Câștigă mai mult timp</h2>
+    <div class="grid4" id="types"></div>
+    <div id="rwbox" hidden><div class="sub" style="margin:12px 0 6px">Alege o recompensă stabilită de părinte (sau lasă nealeasă și completează minutele):</div><div class="opts" id="rwopts" style="margin-top:0"></div></div>
+    <div class="opts" id="opts"></div>
+    <textarea class="field" id="det" aria-label="Descrie ce ai făcut" rows="2" maxlength="300"></textarea>
+
+    <div id="hwbox" hidden>
+      <button class="cta alt" id="ask" style="margin-top:10px">Nu știu cum să fac tema. Explică-mi</button>
+      <div class="sub" id="asknote" style="margin-top:6px"></div>
+      <div class="help" id="help" hidden><h3>Ajutor pas cu pas</h3><p id="helptxt"></p></div>
+    </div>
+
+    <div id="trow" style="display:flex;align-items:center;gap:10px;margin-top:12px"><button class="mini" id="tbtn">▶ Cronometru</button><span id="tclk" class="sub">00:00</span><label class="sub" style="margin-left:auto"><input type="checkbox" id="tfast"> demo rapid</label></div>
+    <div class="step">
+      <button id="minus" aria-label="Mai puțin">−</button>
+      <div style="text-align:center"><b id="mins">15</b> <span class="sub" id="minu">min</span><div class="sub" id="earnprev"></div></div>
+      <button id="plus" aria-label="Mai mult">+</button>
+    </div>
+    <button class="cta" id="send">Trimite părintelui</button>
+    <div class="sub" id="sendnote" style="margin-top:8px"></div>
+  </div>
+
+  </details>
+</section>
+
+<section class="pg" id="pg-push" hidden>
+  <div class="card" id="pushSetup">
+    <h2>Pregătește camera</h2>
+    <ol class="steps pushsetup">
+      <li>Sprijină telefonul pe o masă sau pe podea, din lateral.</li>
+      <li>Stai la o distanță la care tot corpul intră în cadru.</li>
+      <li>Pune-te în poziția de flotare și stai drept. Aplicația începe să numere după calibrare.</li>
+    </ol>
+    <div class="sub" style="margin:10px 0 14px">Imaginea se prelucrează pe acest dispozitiv. Nu trimitem și nu salvăm nicio înregistrare.</div>
+    <button class="cta" id="pushStart">Pornește camera</button>
+    <div class="err" id="pushErr"></div>
+  </div>
+  <div id="pushRun" hidden>
+    <div class="pushcam" id="pushcam">
+      <video id="pvid" playsinline muted></video>
+      <canvas id="pcan" aria-hidden="true"></canvas>
+      <div class="pushcal" id="pcal"><span id="pcalTxt"></span><div class="track"><b id="pcalBar"></b></div></div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="pushlbl">FLOTĂRI</div>
+      <div class="pushnum" id="pnum" aria-live="polite">0</div>
+      <div class="pushlbl">REPETĂRI FĂCUTE</div>
+      <div class="pushfb" id="pfb" role="status" aria-live="polite"></div>
+      <div class="pushctl">
+        <button class="mini" id="pPause">Pauză</button>
+        <button class="mini" id="pReset">Resetează</button>
+        <button class="mini" id="pCam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Schimbă camera</button>
+        <button class="mini" id="pSkel">Ascunde scheletul</button>
+      </div>
+      <button class="cta" id="pSend" disabled>Trimite părintelui</button>
+      <button class="cta alt" id="pStop" style="margin-top:8px">Oprește și înapoi</button>
+    </div>
+  </div>
+</section>
+<section class="pg" id="pg-acces" hidden>
+  <div class="card">
+    <div class="st-head"><h2>Măsurare automată</h2><span class="pill hp">Prototip</span></div>
+    <div class="sub">Dacă permiți accesul, aplicația citește singură cât timp folosești telefonul. Nu mai introduci tu minutele.</div>
+  </div>
+  <div class="card">
+    <h2>Pe Android</h2>
+    <ol class="steps">
+      <li>Deschide Setările telefonului și caută „Acces la utilizare”.</li>
+      <li>Activează Rhythm din listă.</li>
+      <li>Întoarce-te în aplicație. Datele apar automat.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Pe iPhone</h2>
+    <div class="sub">Apple cere o aprobare specială pentru Timpul de utilizare. Putem seta limite și trimite alerte, dar graficele detaliate rămân în Setările iPhone, nu în aplicația noastră.</div>
+  </div>
+  <div class="card">
+    <div class="sub" style="margin-bottom:8px">Previzualizare</div>
+    <div class="perm-row"><div><b>Rhythm</b><div class="sub">Acces la utilizare</div></div><span class="switch on" aria-hidden="true"></span></div>
+    <div class="sub" style="margin-top:10px">Așa ar arăta pasul de permisiune. În această versiune nu citește nimic.</div>
+  </div>
+  <button class="cta alt" data-go="act">Înapoi la Automat</button>
+</section>
+<section class="pg" id="pg-quiz" hidden>
+  <div class="card" id="qsetup">
+    <h2>Quiz</h2>
+    <div class="opts" id="qsubj"></div>
+    <div class="step"><button id="qm" aria-label="Clasa mai mică">−</button><div style="text-align:center"><b id="qc">4</b> <span class="sub">clasa</span></div><button id="qp" aria-label="Clasa mai mare">+</button></div>
+    <input class="field" id="qtopic" aria-label="Subiect pentru quiz (opțional)" maxlength="80" placeholder="Subiect (opțional), ex. fracții, Roma antică">
+    <button class="cta" id="qgo" style="margin-top:12px">Generează quiz</button>
+    <div class="sub" id="qnote" style="margin-top:8px"></div>
+    <div class="err" id="qerr"></div>
+  </div>
+  <div class="card" id="qplay" hidden>
+    <div class="sub" id="qprog"></div>
+    <h3 id="qq" style="font-size:19px;margin:8px 0 12px"></h3>
+    <div id="qopts"></div>
+    <div class="help" id="qexp" hidden><p id="qexpt"></p></div>
+    <button class="cta" id="qnext" hidden style="margin-top:12px"></button>
+  </div>
+  <div class="card" id="qend" hidden>
+    <h2>Rezultat</h2>
+    <div class="big" id="qscore" style="margin:6px 0"></div>
+    <div class="sub" id="qwin"></div>
+    <button class="cta" id="qagain" style="margin-top:12px">Alt quiz</button>
+    <button class="cta alt" id="qhome" style="margin-top:8px">Înapoi acasă</button>
+  </div>
+  <div class="card"><h2>Quiz-urile mele</h2><div id="qhist"></div></div>
+</section>
+
+
+
+<section class="pg" id="pg-chat" hidden>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px"><span class="appicon lg" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 9.2 6.6 4.6l5 2.7A10.4 10.4 0 0 1 16 6.4c1.6 0 3.1.3 4.4.9l5-2.7-1.6 4.6a10.6 10.6 0 0 1 2.7 7.1c0 6.4-4.7 11.2-10.5 11.2S5.5 22.7 5.5 16.3c0-2.7 1-5.2 2.7-7.1z"/><circle cx="11.7" cy="15.4" r="3.5"/><circle cx="20.3" cy="15.4" r="3.5"/><circle cx="11.7" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="20.3" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><path d="m14.6 19.8 1.4 1.7 1.4-1.7"/></svg></span><div><b>Timo</b><div class="sub">Asistentul tău pentru timp</div></div></div>
+    <div class="chat" id="chatlog" aria-live="polite"></div>
+    <div class="opts" id="cqq" style="margin:8px 0"></div>
+    <div class="cbar"><input class="field" id="cin" aria-label="Scrie un mesaj pentru Timo" maxlength="300" placeholder="Scrie-i lui Timo…" style="margin:0"><button class="cta" id="csend" style="width:auto;padding:0 18px">Trimite</button></div>
+    <div class="sub" id="cnote" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section class="pg" id="pg-prog" hidden>
+  <div class="card"><h2 id="lvl"></h2><div class="bar"><i id="xpbar" style="width:0"></i></div><div class="sub" id="xptxt" style="margin-top:6px"></div><div id="streak" style="margin-top:10px;font-weight:800"></div></div>
+  <div class="card"><h2>Insigne</h2><div class="badges" id="badges"></div></div>
+  <div class="card"><h2>Ultimele zile</h2><div id="chartP"></div></div>
+</section>
+
+<section class="pg" id="pg-par" hidden>
+  <div class="card" id="gate">
+    <h2 id="gateTitle">Introdu codul de verificare</h2>
+    <input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN">
+    <div class="err" id="pinerr"></div>
+    <button class="cta" id="unlock">Deschide</button>
+    <p class="sub" id="gateHint" style="margin:10px 0 0"></p>
+  </div>
+  <div id="panel" hidden>
+    <div class="card"><h2>De confirmat</h2><div id="pending"></div></div>
+    <div class="card"><h2>Azi</h2><div id="sumtxt" style="font-weight:800;font-size:18px"></div><button class="cta alt" id="add15" style="margin-top:10px">Adaugă 15 minute</button></div>
+    <details class="more" id="locgroup"><summary>📍 Unde este copilul</summary><div class="card" id="loccard">
+      <div id="locstat" style="font-weight:800;font-size:19px"></div><div class="sub" id="locsub"></div>
+      <div id="locmap" style="margin:10px 0"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" id="locask">Cere copilului să partajeze</button><button class="mini" id="locdemo">Demo: mută copilul</button><a class="mini" id="locopen" target="_blank" rel="noopener noreferrer" hidden style="display:inline-block;text-decoration:none;color:inherit">Deschide în OpenStreetMap</a></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="mini" id="setHome">Setează „Acasă” aici</button><button class="mini" id="setSchool">Setează „Școala” aici</button></div>
+      <div class="sub" style="margin:12px 0 4px"><b>Istoric</b></div><div id="loclog"></div>
+      <div class="sub" style="margin-top:8px">Copilul vede mereu când își partajează locația și o poate opri. <button class="mini" id="locclr" style="margin-left:4px">Șterge istoricul locației</button></div></div></details>
+    <details class="more"><summary>Recompense</summary><div class="card"><h2>Recompense: tu alegi cât timp primește</h2><div class="sub" style="margin-bottom:6px">De exemplu, 10 flotări = 5 minute. Copilul le vede în pagina Activități.</div><div id="rwlist"></div>
+      <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><div class="sub" style="margin-bottom:6px">Adaugă o recompensă nouă</div><div class="opts" id="rwtype" style="margin:6px 0"></div>
+        <input class="field" id="rwn" aria-label="Numele activității" maxlength="40" placeholder="Activitatea (ex. Flotări)">
+        <div style="display:flex;gap:8px;margin-top:8px"><input class="field" id="rwq" aria-label="Câte repetări" inputmode="numeric" maxlength="3" placeholder="Câte (10)" style="min-width:0"><input class="field" id="rwu" maxlength="20" placeholder="Unitate (flotări)" style="min-width:0"></div>
+        <input class="field" id="rwm" aria-label="Minute de telefon primite" inputmode="numeric" maxlength="3" placeholder="Minute de telefon primite (5)">
+        <button class="cta" id="rwadd" style="margin-top:10px">Adaugă recompensa</button></div></div></details>
+    <details class="more"><summary>Setări și rapoarte</summary>
+    <div class="card"><h2>Reguli</h2><div id="rules"></div></div>
+    <div class="card"><h2>Ultimele zile</h2><div id="chartA"></div></div>
+    <div class="card"><h2>Statistici</h2><div id="stats"></div></div>
+    <div class="card"><h2>Asistentul Timo</h2><div class="sub" style="margin-bottom:8px">Vezi ce îl întreabă copilul pe Timo și ce răspunde Timo. Poți opri asistentul oricând.</div><div id="chatpar"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="cta alt" id="bottog">Oprește asistentul</button><button class="cta alt" id="chatclr">Șterge conversația</button></div></div>
+    <div class="card"><h2>Schimbă PIN-ul</h2><input class="field" id="newpin" aria-label="PIN nou, 4 cifre" inputmode="numeric" maxlength="4" placeholder="4 cifre"><button class="cta alt" id="setpin" style="margin-top:10px">Salvează PIN-ul</button></div>
+    </details>
+    <button class="cta alt" id="lock" style="margin-top:14px">Blochează panoul</button>
+  </div>
+</section>
+</main>
+<nav class="tabs" aria-label="Pagini">
+  <button data-pg="home" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.5h-6V20.5H5A1.5 1.5 0 0 1 3.5 19z"/></svg></span><span class="lbl">Acasă</span></button>
+  <button data-pg="act"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span><span class="lbl">Automat</span></button>
+    <button data-pg="chat"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6z"/></svg></span><span class="lbl">Timo</span></button>
+    <button data-pg="par"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><span class="lbl">Părinte</span></button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var T={
+ sport:{n:"Sport",opts:["Alergare","Flotări","Bicicletă","Fotbal","Dans","Altceva"],ph:"Detalii (ex. 20 de flotări, 2 km)"},
+ citit:{n:"Citit",opts:[],ph:"Titlul cărții și pagina la care ai ajuns"},
+ teme:{n:"Teme",opts:["Matematică","Română","Engleză","Istorie","Științe","Altă materie"],ph:"Scrie tema (ex. exercițiile 3 și 4, pagina 52)"},
+ treburi:{n:"Treburi",opts:["Ordine în cameră","Vase","Gunoi","Altceva"],ph:"Ce ai făcut?"}
+};
+var KEYS=["sport","citit","teme","treburi"];
+var S={limit:60,cap:90,bonus:0,used:0,rate:{sport:1.5,citit:1,teme:2,treburi:1},qrate:2,qcap:20,qearned:0,quizzes:[],day:"",did:false,xp:0,streak:0,badges:[],hist:[],pinHash:"",pinSalt:"",apps:{games:{n:"Jocuri",lim:30,used:0},social:{n:"Social",lim:20,used:0},video:{n:"Video",lim:30,used:0},edu:{n:"Educative",lim:0,used:0}},quiet:{on:false,from:21,to:7},reqs:[],nid:1,type:"teme",opt:"Matematică",mins:20,unlocked:false};
+try{var raw=localStorage.getItem("timp-castigat-4");if(raw){var p=JSON.parse(raw);if(p&&p.rate&&p.quizzes&&p.apps){S=p;S.unlocked=false}}}catch(e){}
+var helped=false,SM=null,busy=false;
+function save(){try{localStorage.setItem("timp-castigat-4",JSON.stringify(S))}catch(e){}persist()}
+var DB=null,DBDOC=null,DBREADY=false,lastSent="",wtimer=null;
+function shareable(o){var c=JSON.parse(JSON.stringify(o));delete c.pin;delete c.pinHash;delete c.pinSalt;delete c.unlocked;return c}
+function setSync(t){var e=$("syncst");if(!e)return;
+  var m={"Sincronizat cu familia":["Sincronizat","ok"],"Se conectează…":["Conectare…","wait"],"Nesincronizat, încearcă din nou":["Nesincronizat","err"]}[t]||["Local","local"];
+  e.textContent=m[0];e.dataset.state=m[1];e.title=t;e.setAttribute("aria-label","Sincronizare: "+t)}
+function persist(){
+  if(!DB||!DBREADY)return;
+  clearTimeout(wtimer);
+  wtimer=setTimeout(function(){
+    var c=shareable(S),j=JSON.stringify(c);
+    if(j===lastSent)return;
+    lastSent=j;
+    DBDOC.set(c).then(function(){setSync("Sincronizat cu familia")}).catch(function(){setSync("Nesincronizat, încearcă din nou")});
+  },350);
+}
+function takeRemote(d){
+  var p=JSON.parse(JSON.stringify(d));
+  p.pinHash=S.pinHash;p.pinSalt=S.pinSalt;p.unlocked=false;
+  lastSent=JSON.stringify(shareable(p));
+  S=p;
+}
+function startSync(){
+  if(!(window.claude&&claude.use)){setSync("Doar pe acest dispozitiv");return}
+  claude.use("db").then(function(db){
+    if(!db){setSync("Doar pe acest dispozitiv");return}
+    DB=db;DBDOC=db.doc("timp/state");setSync("Se conectează…");
+    setTimeout(function(){if(!DBREADY)setSync("Doar pe acest dispozitiv")},10000);
+    DBDOC.onSnapshot(function(snap){
+      if(!snap.exists||!DBREADY)return;
+      var d=snap.data();
+      if(JSON.stringify(d)===lastSent)return;
+      takeRemote(d);setSync("Sincronizat cu familia");render();
+    });
+    DBDOC.get().then(function(snap){
+      if(snap.exists){takeRemote(snap.data());DBREADY=true;setSync("Sincronizat cu familia");render();return}
+      if(snap.metadata&&snap.metadata.fromCache)return;
+      DBREADY=true;setSync("Sincronizat cu familia");persist();
+    }).catch(function(){setSync("Doar pe acest dispozitiv")});
+  }).catch(function(){setSync("Doar pe acest dispozitiv")});
+}
+function $(i){return document.getElementById(i)}
+function fmt(n){return (Math.round(n*10)/10).toString().replace(".",",")}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove("on")},2600)}
+function earn(t,m){return Math.round(m*S.rate[t])}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+try{if(window.claude&&claude.use){claude.use("sample").then(function(s){SM=s;render()}).catch(function(){})}}catch(e){}
+
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function DEFR(){return[{id:1,t:"sport",n:"Flotări",q:10,u:"flotări",m:5},{id:2,t:"sport",n:"Genuflexiuni",q:20,u:"genuflexiuni",m:5},{id:3,t:"sport",n:"Alergare",q:10,u:"minute",m:15},{id:4,t:"citit",n:"Citit",q:10,u:"pagini",m:10},{id:5,t:"teme",n:"Temă făcută",q:1,u:"temă",m:20},{id:6,t:"treburi",n:"Vase spălate",q:1,u:"dată",m:10}]}
+function rollover(){if(!S.rewards){S.rewards=DEFR();S.rw=0;S.reps=1}if(!S.chat){S.chat=[];S.botOn=true}if(!S.zones){S.zones={home:null,school:null};S.locLog=[];S.locOn=false;S.locAsk=false;S.loc=null;S.zoneNow=""}var t=today();if(S.day===t)return;
+  if(S.day){var gap=Math.round((new Date(t)-new Date(S.day))/864e5);S.hist.push({d:S.day,used:S.used,earned:S.bonus});S.hist=S.hist.slice(-13);S.streak=S.did?(gap===1?S.streak+1:1):0}
+  S.day=t;S.used=0;S.bonus=0;S.qearned=0;S.did=false;Object.keys(S.apps).forEach(function(k){S.apps[k].used=0});
+  S.autoLog=[];S.autoAlerted=false;S.autoCur=null;var lh=S.hist[S.hist.length-1];if(lh&&S.auto&&S.auto.on&&S.auto.items&&S.auto.items.reports)S.autoLog.push({t:"00:00",k:"reports",x:"Raport zilnic: ieri "+lh.used+" min pe telefon"})}
+function quiet(){if(!S.quiet.on)return false;var h=new Date().getHours(),f=S.quiet.from,t=S.quiet.to;return f>t?(h>=f||h<t):(h>=f&&h<t)}
+var PG_HEAD={act:["Automat","Timpul pe telefon, măsurat singur"],chat:["Timo","Asistentul tău pentru timp"],par:["Părinte","Confirmări, reguli și rapoarte"],
+  quiz:["Quiz","Câștigă minute în plus"],push:["Flotări","Contor cu camera"],prog:["Progres","Nivel, serii și insigne"],acces:["Permisiuni","Ce ar fi necesar pe telefon"]};
+var lastHead="";
+function setHead(){
+  var n=document.body.dataset.page||"home",h=PG_HEAD[n],d=new Date(),hr=d.getHours();
+  if(!h){var g=hr<5?"Noapte bună":hr<12?"Bună dimineața":hr<18?"Bună ziua":"Bună seara";
+    var ds=d.toLocaleDateString("ro-RO",{weekday:"long",day:"numeric",month:"long"});h=[g,ds.charAt(0).toUpperCase()+ds.slice(1)]}
+  var key=h.join("|");if(key===lastHead)return;lastHead=key;
+  $("pgTitle").textContent=h[0];$("pgSub").textContent=h[1];
+  var ph=$("pgTitle").parentNode;ph.classList.remove("swap");void ph.offsetWidth;ph.classList.add("swap");
+}
+window.addEventListener("scroll",function(){var b=$("appbar");if(b)b.classList.toggle("scrolled",window.scrollY>8)},{passive:true});
+function render(){
+  rollover();
+  setHead();
+  renderAuto();
+  $("howto").hidden=!!(S.xp||(S.reqs&&S.reqs.length)||(S.hist&&S.hist.length));
+  var total=S.limit+S.bonus,left=Math.max(0,total-S.used);
+  $("left").textContent=left;
+  $("leftsub").textContent=quiet()?"oră de liniște":left===0?"telefon blocat":"minute rămase azi";
+  $("timecard").classList.toggle("locked",left===0||quiet());
+  $("arc").style.strokeDashoffset=339.29*(1-(total?left/total:0));
+  $("detail").textContent="Măsurat automat (simulare): "+S.used+" min · Bonus câștigat "+S.bonus+" min";
+  renderApps();
+  $("cheer").textContent=quiet()?"E ora de liniște. Somn ușor! 🌙":left===0?"Pauză de telefon. E timpul pentru joacă afară sau o carte! 🌳":left<=30?"Mai ai puțin timp. Hai să mai câștigi un pic! 💪":"Super! Ai timp de joacă. Vrei să câștigi și mai mult? 🌟";
+
+  var ty=$("types");ty.innerHTML="";
+  KEYS.forEach(function(k){
+    var b=el("button","chip");b.style.setProperty("--ac","var(--"+k+")");b.setAttribute("aria-pressed",k===S.type);
+    b.appendChild(document.createTextNode(T[k].n));b.appendChild(el("small",null,"1 min = "+fmt(S.rate[k])+" min telefon"));
+    b.onclick=function(){if(S.type!==k){S.type=k;S.rw=0;S.opt=T[k].opts[0]||"";$("det").value="";helped=false;$("help").hidden=true}render()};
+    ty.appendChild(b);
+  });
+  var cfg=T[S.type],op=$("opts");op.innerHTML="";op.hidden=!cfg.opts.length;
+  cfg.opts.forEach(function(o){
+    var b=el("button","chip",o);b.style.setProperty("--ac","var(--"+S.type+")");b.setAttribute("aria-pressed",o===S.opt);
+    b.onclick=function(){S.opt=o;render()};op.appendChild(b);
+  });
+  var rl=S.rewards.filter(function(x){return x.t===S.type}),rc=rl.find(function(x){return x.id===S.rw})||null;
+  if(!rc)S.rw=0;
+  $("rwbox").hidden=!rl.length;op.hidden=!cfg.opts.length||!!rc;
+  var rb=$("rwopts");rb.innerHTML="";
+  rl.forEach(function(x){var b=el("button","chip",x.n+": "+x.q+" "+x.u+" = "+x.m+" min");b.style.setProperty("--ac","var(--"+S.type+")");b.setAttribute("aria-pressed",x.id===S.rw);b.onclick=function(){S.rw=S.rw===x.id?0:x.id;S.reps=1;render()};rb.appendChild(b)});
+  $("det").placeholder=cfg.ph;
+  $("hwbox").hidden=S.type!=="teme";
+  $("ask").disabled=busy||!SM;
+  $("asknote").textContent=SM?(helped?"Ai cerut ajutor. Părintele va vedea asta, iar tema tot trebuie confirmată.":"Încearcă mai întâi singur. Dacă te blochezi, cere o explicație."):"Explicațiile nu sunt disponibile în această vizualizare.";
+  var e,room=Math.max(0,S.cap-S.bonus);
+  if(rc){e=S.reps*rc.m;$("mins").textContent=S.reps*rc.q;$("minu").textContent=rc.u}
+  else{e=earn(S.type,S.mins);$("mins").textContent=S.mins;$("minu").textContent="min"}
+  $("trow").hidden=!!rc;
+  $("earnprev").textContent="Poți câștiga +"+e+" min"+(e>room?" (plafon: încă "+room+" min azi)":"");
+  $("send").textContent=S.type==="teme"?"Am terminat tema. Trimite la confirmare":"Trimite părintelui";
+  $("sendnote").textContent="Minutele se adaugă doar după ce părintele confirmă.";
+
+  var m=$("mine");m.innerHTML="";
+  var mine=S.reqs.slice().reverse();
+  if(!mine.length)m.appendChild(el("div","empty","Încă nu ai trimis nimic. Alege o activitate și trimite-o."));
+  mine.forEach(function(r){m.appendChild(row(r,false))});
+
+  $("gate").hidden=S.unlocked;$("panel").hidden=!S.unlocked;
+    $("gateTitle").textContent=S.pinHash?"Introdu codul de verificare":(pendingPin===null?"Creează un cod PIN de 4 cifre":"Confirmă codul PIN");
+    $("gateHint").textContent=S.pinHash?"":"Codul îl știi doar tu. Va fi cerut de fiecare dată când deschizi panoul părintelui.";
+  var pe=$("pending");pe.innerHTML="";
+  var pend=S.reqs.filter(function(r){return r.st==="p"});
+  if(!pend.length)pe.appendChild(el("div","empty","Nimic de confirmat acum."));
+  pend.forEach(function(r){pe.appendChild(row(r,true))});
+  buildRules();buildRewards();
+  var pn=S.reqs.filter(function(r){return r.st==="p"}).length;$("sumtxt").textContent=Math.max(0,S.limit+S.bonus-S.used)+" min rămase · "+pn+(pn===1?" cerere de confirmat":" cereri de confirmat");
+  var st=$("stats");st.innerHTML="";
+  var ok=S.reqs.filter(function(r){return r.st==="a"});
+  var rowsd=[["--time","Telefon folosit",S.used+" min"]];
+  KEYS.forEach(function(k){var s=0;ok.forEach(function(r){if(r.t===k)s+=r.m});rowsd.push(["--"+k,T[k].n+" confirmat",s+" min"])});
+  var hc=ok.filter(function(r){return r.t==="teme"&&r.h}).length;
+  rowsd.push(["--teme","Teme făcute cu explicații",String(hc)]);
+  rowsd.push(["--sport","Nivel · puncte",(Math.floor(S.xp/100)+1)+" · "+S.xp+" XP"]);
+  rowsd.push(["--citit","Serie de zile",String(S.streak+(S.did?1:0))]);
+  var qc=0,qt=0;S.quizzes.forEach(function(q){qc+=q.sc;qt+=q.n});
+  rowsd.push(["--time","Quiz-uri rezolvate",S.quizzes.length+(qt?" ("+qc+"/"+qt+" corecte)":"")]);
+  rowsd.forEach(function(x){var d=el("div","item");var dot=el("span","dot");dot.style.background="var("+x[0]+")";d.appendChild(dot);d.appendChild(el("div","grow",x[1]));d.appendChild(el("b",null,x[2]));st.appendChild(d)});
+  renderProgress();renderQuiz();renderChat();renderLoc();checkBadges();
+  save();
+}
+function row(r,admin){
+  var d=el("div","item"),dot=el("span","dot");dot.style.background="var(--"+r.t+")";d.appendChild(dot);
+  var g=el("div","grow"),b=el("b",null,(r.o?r.o:T[r.t].n)+" · "+(r.q||r.m+" min"));g.appendChild(b);
+  if(r.d)g.appendChild(el("div","sub",r.d));
+  if(!admin&&r.note)g.appendChild(el("div","sub","Părinte: "+r.note));
+  g.appendChild(el("div","sub","+"+r.e+" min telefon"+(r.t==="teme"&&r.h?" · a cerut explicații":"")));
+  d.appendChild(g);
+  if(admin){
+    var ni=el("input","field");ni.placeholder="Mesaj pentru copil (opțional)";ni.maxLength=120;ni.style.cssText="margin-top:6px;padding:6px 10px";g.appendChild(ni);
+    var a=el("div","acts");
+    var y=el("button","mini go",r.t==="teme"?"Confirm: a făcut tema":"Aprobă");y.onclick=function(){decide(r.id,"a",ni.value)};
+    var n=el("button","mini",r.t==="teme"?"Nu e gata":"Respinge");n.onclick=function(){decide(r.id,"r",ni.value)};
+    a.appendChild(y);a.appendChild(n);d.appendChild(a);
+  }else{
+    var tx=r.st==="a"?"Confirmat":r.st==="r"?(r.t==="teme"?"Mai lucrează la ea":"Respins"):"În așteptare";
+    d.appendChild(el("span","pill "+(r.st==="a"?"ok":r.st==="r"?"no":""),tx));
+  }
+  return d;
+}
+function decide(id,st,note){
+  var r=S.reqs.find(function(x){return x.id===id});if(!r)return;
+  r.st=st;r.note=(note||"").trim();
+  if(st==="a"){var room=Math.max(0,S.cap-S.bonus),add=Math.min(room,r.e);S.bonus+=add;S.did=true;S.xp+=r.m;
+    toast(add<r.e?"Confirmat. Plafonul a limitat bonusul la +"+add+" min":"Confirmat: +"+add+" min pentru copil")}
+  else toast(r.t==="teme"?"Tema nu e gata. Copilul vede mesajul.":"Cerere respinsă");
+  render();
+}
+function buildRules(){
+  var c=$("rules");c.innerHTML="";
+  function line(title,sub,val,key,d){
+    var s=el("div","set"),l=el("div");l.appendChild(document.createTextNode(title));l.appendChild(el("div","sub",sub));s.appendChild(l);
+    var ctl=el("div","ctl"),mi=el("button",null,"−"),pl=el("button",null,"+"),v=el("span",null,val);
+    mi.setAttribute("aria-label","Scade");pl.setAttribute("aria-label","Crește");
+    mi.onclick=function(){adj(key,-d)};pl.onclick=function(){adj(key,d)};
+    ctl.appendChild(mi);ctl.appendChild(v);ctl.appendChild(pl);s.appendChild(ctl);c.appendChild(s);
+  }
+  line("Limită zilnică","timp de bază pe zi",S.limit+" min","limit",10);
+  KEYS.forEach(function(k){line(T[k].n,"minute de telefon pentru 1 min","×"+fmt(S.rate[k]),k,0.5)});
+  line("Quiz","minute pentru un răspuns corect",S.qrate+" min","qrate",1);
+  line("Bonus maxim din quiz","plafon pe zi doar pentru quiz-uri",S.qcap+" min","qcap",5);
+  line("Bonus maxim pe zi","plafon pentru timpul câștigat",S.cap+" min","cap",10);
+  Object.keys(S.apps).forEach(function(k){if(k!=="edu")line("Aplicații: "+S.apps[k].n,"limită zilnică pe categorie",S.apps[k].lim+" min","app:"+k,5)});
+  line("Ore de liniște","telefonul se blochează noaptea",S.quiet.on?"Pornit":"Oprit","qon",1);
+  line("Liniște de la","",S.quiet.from+":00","qfrom",1);
+  line("Liniște până la","",S.quiet.to+":00","qto",1);
+}
+function adj(k,d){
+  if(k.indexOf("app:")===0){var a=S.apps[k.slice(4)];a.lim=Math.max(0,Math.min(240,a.lim+d))}
+  else if(k==="qon")S.quiet.on=!S.quiet.on;
+  else if(k==="qfrom")S.quiet.from=(S.quiet.from+d+24)%24;
+  else if(k==="qto")S.quiet.to=(S.quiet.to+d+24)%24;
+  else if(k==="limit")S.limit=Math.max(0,Math.min(240,S.limit+d));
+  else if(k==="qrate")S.qrate=Math.max(0,Math.min(10,S.qrate+d));
+  else if(k==="qcap")S.qcap=Math.max(0,Math.min(120,S.qcap+d));
+  else if(k==="cap")S.cap=Math.max(0,Math.min(180,S.cap+d));
+  else S.rate[k]=Math.max(0.5,Math.min(4,S.rate[k]+d));
+  render();
+}
+function page(n){
+  document.querySelectorAll(".pg").forEach(function(p){p.hidden=p.id!=="pg-"+n});
+  document.querySelectorAll(".tabs button").forEach(function(b){if(b.dataset.pg===n)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(document.body.dataset.page==="push"&&n!=="push"&&window.PushUI)PushUI.stop();
+  document.body.dataset.page=n;
+  var ti=0;document.querySelectorAll(".tabs button").forEach(function(b,i){if(b.dataset.pg===({push:"act",quiz:"act",prog:"home",acces:"act"}[n]||n))ti=i});document.querySelector(".tabs").style.setProperty("--i",ti);
+  if(n!=="par")S.unlocked=false;
+  window.scrollTo(0,0);render();
+}
+document.querySelectorAll("[data-pg]").forEach(function(b){b.onclick=function(){page(b.dataset.pg)}});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){page(b.dataset.go)}});
+$("minus").onclick=function(){if(curRw())S.reps=Math.max(1,S.reps-1);else S.mins=Math.max(5,S.mins-5);render()};
+$("plus").onclick=function(){if(curRw())S.reps=Math.min(20,S.reps+1);else S.mins=Math.min(120,S.mins+5);render()};
+$("send").onclick=function(){
+  var d=$("det").value.trim();
+  if((S.type==="teme"||S.type==="citit")&&!d){toast(S.type==="teme"?"Scrie mai întâi ce temă ai făcut.":"Scrie ce carte ai citit.");$("det").focus();return}
+  var rw=curRw();
+  S.reqs.push(rw?{id:S.nid++,t:S.type,o:rw.n,d:d,q:(S.reps*rw.q)+" "+rw.u,m:S.reps*rw.m,e:S.reps*rw.m,h:helped,st:"p"}:{id:S.nid++,t:S.type,o:S.opt,d:d,m:S.mins,e:earn(S.type,S.mins),h:helped,st:"p"});
+  S.rw=0;S.reps=1;
+  $("det").value="";helped=false;$("help").hidden=true;
+  toast("Trimis. Așteaptă confirmarea părintelui.");page("home");
+};
+$("ask").onclick=function(){
+  var d=$("det").value.trim();
+  if(!d){toast("Scrie mai întâi tema, ca să te pot ajuta.");$("det").focus();return}
+  if(!SM||busy)return;
+  busy=true;helped=true;$("help").hidden=false;$("helptxt").textContent="Mă gândesc…";render();
+  var prompt="Ești un profesor blând și răbdător care ajută un copil de școală (clasele 3–8). Materia: "+S.opt+". Tema copilului: "+d+"\n\nExplică în limba română, simplu, în maximum 5 pași scurți, cum se abordează tema. Dă un exemplu asemănător, dar NU da răspunsul final al temei: ghidează copilul să ajungă singur la el. Fără markdown, fără titluri, maximum 150 de cuvinte. Încheie cu o propoziție de încurajare.";
+  SM(prompt,{onText:function(x){$("helptxt").textContent=x.text},cache:false}).then(function(r){
+    $("helptxt").textContent=r.text;busy=false;render();
+  }).catch(function(e){
+    busy=false;helped=false;
+    $("helptxt").textContent=e&&e.code==="not_granted"?"Ai refuzat accesul pentru explicații. Poți încerca la următoarea deschidere.":"Nu am putut genera explicația acum. Încearcă din nou puțin mai târziu.";
+    render();
+  });
+};
+var tries=0,until=0,pendingPin=null;
+function pinHex(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("")}
+function derivePin(pin,salt){
+  var enc=new TextEncoder();
+  return crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveBits"]).then(function(k){
+    return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(salt),iterations:200000},k,256);
+  }).then(pinHex);
+}
+function setPinHash(pin){
+  var sa=new Uint8Array(16);crypto.getRandomValues(sa);var salt=pinHex(sa);
+  return derivePin(pin,salt).then(function(h){S.pinSalt=salt;S.pinHash=h;save();});
+}
+async function tryPin(){
+  var now=Date.now(),v=$("pin").value;
+  if(now<until){$("pinerr").textContent="Prea multe încercări. Așteaptă "+Math.ceil((until-now)/1000)+" s.";$("pin").value="";return}
+  if(!/^\d{4}$/.test(v))return;
+  if(!S.pinHash){
+    if(pendingPin===null){pendingPin=v;$("pin").value="";$("pinerr").textContent="";render();return}
+    if(v!==pendingPin){pendingPin=null;$("pin").value="";$("pinerr").textContent="Codurile nu coincid. Începe din nou.";render();return}
+    $("pin").value="";
+    try{await setPinHash(v)}catch(e){pendingPin=null;$("pinerr").textContent="Nu pot salva codul pe acest dispozitiv.";render();return}
+    pendingPin=null;S.unlocked=true;$("pinerr").textContent="";render();return;
+  }
+  var ok=false;
+  try{ok=(await derivePin(v,S.pinSalt))===S.pinHash}catch(e){ok=false}
+  $("pin").value="";
+  if(ok){tries=0;S.unlocked=true;$("pinerr").textContent="";render()}
+  else{
+    tries++;
+    if(tries>=3){tries=0;until=now+30000;$("pinerr").textContent="Prea multe încercări. Așteaptă 30 s."}
+    else $("pinerr").textContent="Cod greșit. Mai ai "+(3-tries)+(3-tries===1?" încercare.":" încercări.");
+  }
+}
+$("unlock").onclick=tryPin;
+$("pin").addEventListener("input",function(){if($("pin").value.length===4)tryPin()});
+$("add15").onclick=function(){S.bonus+=15;toast("+15 minute adăugate");render()};
+$("pin").addEventListener("keydown",function(e){if(e.key==="Enter")tryPin()});
+$("lock").onclick=function(){S.unlocked=false;render()};
+
+var SUBJ=["Matematică","Română","Engleză","Istorie","Științe","Geografie"];
+var Q={subj:"Matematică",cls:4,items:[],i:0,sc:0,st:"setup",loading:false,picked:-1,win:0};
+function qleft(){return Math.max(0,Math.min(S.qcap-S.qearned,S.cap-S.bonus))}
+function shuf(o,a){var ix=o.map(function(_,i){return i});for(var i=ix.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ix[i];ix[i]=ix[j];ix[j]=t}return{o:ix.map(function(k){return o[k]}),a:ix.indexOf(a)}}
+function renderQuiz(){
+  $("qsetup").hidden=Q.st!=="setup";$("qplay").hidden=Q.st!=="play";$("qend").hidden=Q.st!=="end";
+  var sb=$("qsubj");sb.innerHTML="";
+  SUBJ.forEach(function(x){var b=el("button","chip",x);b.style.setProperty("--ac","var(--teme)");b.setAttribute("aria-pressed",x===Q.subj);b.onclick=function(){Q.subj=x;renderQuiz()};sb.appendChild(b)});
+  $("qc").textContent=Q.cls;
+  $("qgo").disabled=Q.loading||!SM;
+  $("qgo").textContent=Q.loading?"Pregătesc întrebările…":"Generează quiz de 5 întrebări";
+  $("qnote").textContent=SM?"Primești "+S.qrate+" min pentru fiecare răspuns corect. Mai poți câștiga azi din quiz-uri: "+qleft()+" min.":"Quiz-urile nu sunt disponibile în această vizualizare.";
+  if(Q.st==="play"){
+    var it=Q.items[Q.i];
+    $("qprog").textContent="Întrebarea "+(Q.i+1)+" din "+Q.items.length+" · "+Q.subj+", clasa "+Q.cls;
+    $("qq").textContent=it.q;
+    var qo=$("qopts");qo.innerHTML="";
+    it.o.forEach(function(t,k){
+      var b=el("button","qopt",t);
+      if(Q.picked>=0){b.disabled=true;if(k===it.a)b.classList.add("ok");else if(k===Q.picked)b.classList.add("no")}
+      b.onclick=function(){answer(k)};qo.appendChild(b);
+    });
+    $("qexp").hidden=Q.picked<0;
+    if(Q.picked>=0)$("qexpt").textContent=(Q.picked===it.a?"Corect! ":"Nu chiar. ")+(it.e||"");
+    $("qnext").hidden=Q.picked<0;
+    $("qnext").textContent=Q.i<Q.items.length-1?"Următoarea întrebare":"Vezi rezultatul";
+  }
+  if(Q.st==="end"){
+    $("qscore").textContent=Q.sc+" din "+Q.items.length;
+    $("qwin").textContent=Q.win>0?"Ai câștigat +"+Q.win+" min de telefon.":"De data asta nu s-au adăugat minute (plafonul de azi e atins sau nu ai răspunsuri corecte).";
+  }
+  var h=$("qhist");h.innerHTML="";
+  if(!S.quizzes.length)h.appendChild(el("div","empty","Încă nu ai făcut niciun quiz."));
+  S.quizzes.slice().reverse().slice(0,8).forEach(function(q){
+    var d=el("div","item"),dot=el("span","dot");dot.style.background="var(--teme)";d.appendChild(dot);
+    var g=el("div","grow");g.appendChild(el("b",null,q.subj+" · clasa "+q.cls));g.appendChild(el("div","sub",q.sc+" din "+q.n+" corecte"));d.appendChild(g);
+    d.appendChild(el("span","pill "+(q.e>0?"ok":""),"+"+q.e+" min"));h.appendChild(d);
+  });
+}
+function answer(k){
+  if(Q.picked>=0)return;
+  Q.picked=k;if(k===Q.items[Q.i].a)Q.sc++;renderQuiz();
+}
+$("qnext").onclick=function(){
+  if(Q.i<Q.items.length-1){Q.i++;Q.picked=-1;renderQuiz();return}
+  var add=Math.max(0,Math.min(Q.sc*S.qrate,qleft()));
+  S.bonus+=add;S.qearned+=add;Q.win=add;S.xp+=Q.sc*5;if(Q.sc>0)S.did=true;
+  S.quizzes.push({subj:Q.subj,cls:Q.cls,sc:Q.sc,n:Q.items.length,e:add});
+  Q.st="end";render();if(Q.sc>=4)party();
+};
+$("qm").onclick=function(){Q.cls=Math.max(1,Q.cls-1);renderQuiz()};
+$("qp").onclick=function(){Q.cls=Math.min(8,Q.cls+1);renderQuiz()};
+$("qagain").onclick=function(){Q.st="setup";renderQuiz()};
+$("qhome").onclick=function(){Q.st="setup";page("home")};
+$("qgo").onclick=function(){
+  if(!SM||Q.loading)return;
+  Q.loading=true;$("qerr").textContent="";renderQuiz();
+  var topic=$("qtopic").value.trim();
+  var p="Creează un quiz de 5 întrebări pentru un copil din clasa "+Q.cls+", la materia "+Q.subj+(topic?", pe subiectul: "+topic:", cu subiecte variate din programa școlară din România")+". Întrebările trebuie să fie clare, potrivite vârstei, fiecare cu un singur răspuns corect. Scrie totul în limba română. Răspunde doar cu un array JSON de 5 obiecte, fiecare de forma {\"q\":\"întrebarea\",\"o\":[\"varianta 1\",\"varianta 2\",\"varianta 3\",\"varianta 4\"],\"a\":indexul variantei corecte (0-3),\"e\":\"explicație scurtă, o propoziție\"}.";
+  SM.json(p,{cache:false}).then(function(r){
+    var arr=(Array.isArray(r)?r:[]).filter(function(x){return x&&typeof x.q==="string"&&Array.isArray(x.o)&&x.o.length>=2&&Number.isInteger(x.a)&&x.a>=0&&x.a<x.o.length}).map(function(x){var z=shuf(x.o.map(String),x.a);return{q:x.q,o:z.o,a:z.a,e:typeof x.e==="string"?x.e:""}});
+    Q.loading=false;
+    if(arr.length<3){$("qerr").textContent="Nu am primit întrebări valide. Încearcă din nou.";renderQuiz();return}
+    Q.items=arr;Q.i=0;Q.sc=0;Q.picked=-1;Q.st="play";renderQuiz();
+  }).catch(function(e){
+    Q.loading=false;
+    $("qerr").textContent=e&&e.code==="not_granted"?"Ai refuzat accesul pentru quiz-uri. Poți încerca la următoarea deschidere.":"Nu am putut crea quiz-ul acum. Încearcă din nou puțin mai târziu.";
+    renderQuiz();
+  });
+};
+function renderApps(){
+  var c=$("apps");c.innerHTML="";var total=S.limit+S.bonus,left=Math.max(0,total-S.used),q=quiet();
+  Object.keys(S.apps).forEach(function(k){
+    var a=S.apps[k],edu=k==="edu",rem=a.lim-a.used;
+    var b=el("button","chip",a.n);b.style.setProperty("--ac","var(--time)");
+    b.appendChild(el("small",null,edu?"gratuit, nu consumă timp":rem+" min rămase în categorie"));
+    b.disabled=edu?false:(q||left===0||rem<=0);
+    b.onclick=function(){useApp(k)};c.appendChild(b);
+  });
+  $("lockmsg").textContent=q?"Oră de liniște până la "+S.quiet.to+":00. Merg doar aplicațiile educative.":"";
+}
+function useApp(k){
+  var a=S.apps[k];
+  if(k==="edu"){a.used+=10;toast("10 min în aplicații educative (nu consumă din timp)");render();return}
+  var u=Math.min(10,S.limit+S.bonus-S.used,a.lim-a.used);if(u<=0)return;
+  S.used+=u;a.used+=u;
+  toast(S.used>=S.limit+S.bonus?"Timpul a expirat. Telefonul se blochează.":"Ai folosit "+u+" min la "+a.n);render();
+}
+function mins(t){var n=0;S.reqs.forEach(function(r){if(r.st==="a"&&r.t===t)n+=r.m});return n}
+function cnt(t){return S.reqs.filter(function(r){return r.st==="a"&&r.t===t}).length}
+var BADGES=[["q1","Primul quiz","🧠",function(){return S.quizzes.length>=1}],
+ ["perf","Quiz perfect","💯",function(){return S.quizzes.some(function(q){return q.n>0&&q.sc===q.n})}],
+ ["sport","Sportiv (60 min)","🏃",function(){return mins("sport")>=60}],
+ ["carte","Cărturar (60 min)","📚",function(){return mins("citit")>=60}],
+ ["teme","5 teme făcute","✏️",function(){return cnt("teme")>=5}],
+ ["serie","Serie de 3 zile","🔥",function(){return S.streak+(S.did?1:0)>=3}]];
+function checkBadges(){BADGES.forEach(function(b){if(S.badges.indexOf(b[0])<0&&b[3]()){S.badges.push(b[0]);toast("Insignă nouă: "+b[1]+" "+b[2])}})}
+function renderProgress(){
+  var lv=Math.floor(S.xp/100)+1,pr=S.xp%100;
+  $("lvl").textContent="Nivel "+lv;$("xpbar").style.width=pr+"%";
+  $("xptxt").textContent=S.xp+" XP · încă "+(100-pr)+" XP până la nivelul "+(lv+1);
+  var st=S.streak+(S.did?1:0);
+  $("streak").textContent=st?("🔥 "+st+(st===1?" zi":" zile")+" cu activitate"):"Fă azi o activitate sau un quiz ca să începi o serie.";
+  var b=$("badges");b.innerHTML="";
+  BADGES.forEach(function(x){var on=S.badges.indexOf(x[0])>=0,d=el("div","badge"+(on?"":" off"));d.appendChild(el("span",null,x[2]));d.appendChild(document.createTextNode(x[1]));b.appendChild(d)});
+  drawChart("chartP");drawChart("chartA");
+}
+function drawChart(id){
+  var c=$(id);if(!c)return;
+  var data=S.hist.slice(-6).concat([{d:S.day,used:S.used,earned:S.bonus}]),mx=1;
+  data.forEach(function(x){mx=Math.max(mx,x.used,x.earned)});
+  var w=300,h=110,bw=w/data.length,g="";
+  data.forEach(function(x,i){
+    var x0=i*bw+bw*.12,b=bw*.34,hu=x.used/mx*h,he=x.earned/mx*h;
+    g+='<rect x="'+x0+'" y="'+(h-hu)+'" width="'+b+'" height="'+hu+'" rx="3" style="fill:var(--time)"/><rect x="'+(x0+b+2)+'" y="'+(h-he)+'" width="'+b+'" height="'+he+'" rx="3" style="fill:var(--sport)"/><text x="'+(x0+b)+'" y="'+(h+16)+'" text-anchor="middle" font-size="10" style="fill:var(--mute)">'+x.d.slice(8,10)+"."+x.d.slice(5,7)+"</text>";
+  });
+  c.innerHTML='<svg viewBox="0 0 300 130" width="100%" role="img" aria-label="Minute folosite și câștigate pe zile">'+g+'</svg><div class="sub"><span style="color:var(--time)">■</span> folosite &nbsp; <span style="color:var(--sport)">■</span> bonus câștigat</div>';
+}
+var tm={on:false,sec:0,h:null};
+function clk(){var m=Math.floor(tm.sec/60),x=tm.sec%60;$("tclk").textContent=("0"+m).slice(-2)+":"+("0"+x).slice(-2)}
+$("tbtn").onclick=function(){
+  if(!tm.on){tm.on=true;tm.sec=0;clk();$("tbtn").textContent="■ Oprește";
+    tm.h=setInterval(function(){tm.sec+=$("tfast").checked?60:1;clk()},1000)}
+  else{clearInterval(tm.h);tm.on=false;$("tbtn").textContent="▶ Cronometru";
+    S.mins=Math.max(5,Math.min(120,Math.round(tm.sec/60/5)*5));toast("Cronometru oprit: "+S.mins+" min trecute în formular");render()}
+};
+$("setpin").onclick=function(){
+  var v=$("newpin").value;if(!/^\d{4}$/.test(v)){toast("PIN-ul trebuie să aibă exact 4 cifre.");return}
+  $("newpin").value="";setPinHash(v).then(function(){toast("PIN schimbat.");render()}).catch(function(){toast("Nu pot salva codul pe acest dispozitiv.")});
+};
+var NT="sport";
+function curRw(){return S.rewards.find(function(x){return x.id===S.rw})}
+function buildRewards(){
+  var c=$("rwlist");c.innerHTML="";
+  if(!S.rewards.length)c.appendChild(el("div","empty","Nu ai nicio recompensă. Adaugă una mai jos."));
+  S.rewards.forEach(function(x){
+    var s=el("div","set"),l=el("div");l.appendChild(el("b",null,x.n));l.appendChild(el("div","sub",T[x.t].n+" · "+x.q+" "+x.u+" = "+x.m+" min"));s.appendChild(l);
+    var ctl=el("div","ctl"),mi=el("button",null,"−"),pl=el("button",null,"+"),dl=el("button",null,"✕");
+    mi.setAttribute("aria-label","Mai puține minute");pl.setAttribute("aria-label","Mai multe minute");dl.setAttribute("aria-label","Șterge recompensa");
+    mi.onclick=function(){x.m=Math.max(1,x.m-1);render()};pl.onclick=function(){x.m=Math.min(120,x.m+1);render()};
+    dl.onclick=function(){S.rewards=S.rewards.filter(function(y){return y!==x});render()};
+    ctl.appendChild(mi);ctl.appendChild(el("span",null,x.m+" min"));ctl.appendChild(pl);ctl.appendChild(dl);s.appendChild(ctl);c.appendChild(s);
+  });
+  var t=$("rwtype");t.innerHTML="";
+  KEYS.forEach(function(k){var b=el("button","chip",T[k].n);b.style.setProperty("--ac","var(--"+k+")");b.setAttribute("aria-pressed",k===NT);b.onclick=function(){NT=k;buildRewards()};t.appendChild(b)});
+}
+$("rwadd").onclick=function(){
+  var n=$("rwn").value.trim(),q=parseInt($("rwq").value,10),m=parseInt($("rwm").value,10),u=$("rwu").value.trim()||"ori";
+  if(!n){toast("Scrie numele activității.");return}
+  if(!(q>=1&&q<=999)){toast("Scrie câte (un număr între 1 și 999).");return}
+  if(!(m>=1&&m<=120)){toast("Scrie minutele primite (1–120).");return}
+  var id=S.rewards.reduce(function(a,x){return Math.max(a,x.id)},0)+1;
+  S.rewards.push({id:id,t:NT,n:n,q:q,u:u,m:m});
+  $("rwn").value="";$("rwq").value="";$("rwu").value="";$("rwm").value="";
+  toast("Recompensă adăugată: "+q+" "+u+" = "+m+" min");render();
+};
+var cbusy=false;
+var INSTR="Ești Timo, un asistent prietenos care ajută un copil (7–12 ani) să-și gestioneze timpul de telefon. Răspunde în limba română, cald, simplu și scurt: maximum 4 propoziții sau o listă de maximum 4 puncte, fără markdown. Ajuți la: planificarea zilei (teme, sport, citit, pauze, joacă), cum câștigă minute în plus (folosește DOAR recompensele și regulile din DATE, nu inventa minute), concentrare și motivare. La teme ghidează copilul pas cu pas, fără să dai răspunsul final. Nu ești părinte: nu poți aproba cereri, adăuga minute sau schimba reguli; dacă copilul cere asta, spune-i să ceară părintelui. Nu da sfaturi medicale. Dacă copilul spune că e trist, speriat, că i se întâmplă ceva rău sau că e în pericol, încurajează-l cald să vorbească imediat cu părintele sau cu un adult de încredere. Dacă mesajul nu are legătură cu timpul, școala sau activitățile, răspunde scurt și readu-l blând la subiect.";
+function ctx(){
+  var d=new Date(),hh=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  var total=S.limit+S.bonus,left=Math.max(0,total-S.used);
+  var ap=Object.keys(S.apps).filter(function(k){return k!=="edu"}).map(function(k){return S.apps[k].n+": "+Math.max(0,S.apps[k].lim-S.apps[k].used)+" min rămase"}).join("; ");
+  var rw=S.rewards.map(function(x){return x.n+": "+x.q+" "+x.u+" = "+x.m+" min telefon ("+T[x.t].n+")"}).join("; ")||"nicio recompensă stabilită";
+  var pend=S.reqs.filter(function(r){return r.st==="p"}).length;
+  var lq=S.quizzes.slice(-3).map(function(q){return q.subj+" "+q.sc+"/"+q.n}).join(", ")||"niciunul";
+  return "Ora acum: "+hh+". Minute de telefon rămase azi: "+left+" din "+total+" (limită de bază "+S.limit+", bonus câștigat "+S.bonus+", bonus maxim pe zi "+S.cap+"). Categorii de aplicații: "+ap+" (aplicațiile educative sunt gratuite). Ore de liniște: "+(S.quiet.on?"de la "+S.quiet.from+":00 până la "+S.quiet.to+":00"+(quiet()?" (acum e oră de liniște)":""):"oprite")+". Recompense stabilite de părinte: "+rw+". Quiz-urile aduc "+S.qrate+" min pe răspuns corect (maximum "+S.qcap+" min pe zi). Cereri în așteptare la părinte: "+pend+". Nivel "+(Math.floor(S.xp/100)+1)+", serie "+(S.streak+(S.did?1:0))+" zile. Ultimele quiz-uri: "+lq+".";
+}
+var QQ=["Fă-mi un plan pentru azi","Cum câștig mai multe minute?","Mă ajuți cu o temă?","Cum mă concentrez mai bine?"];
+function renderChat(){
+  var log=$("chatlog");if(!log)return;
+  var on=S.botOn!==false,ok=on&&!!SM&&!cbusy;
+  $("cin").disabled=!ok;$("csend").disabled=!ok;
+  $("cnote").textContent=!on?"Părintele a oprit asistentul pentru moment.":!SM?"Asistentul nu e disponibil în această vizualizare.":"Timo nu poate aproba cereri și nu schimbă regulile. Pentru asta, întreabă-l pe părinte.";
+  log.innerHTML="";
+  var list=S.chat.length?S.chat:[{r:"a",c:"Salut! Sunt Timo. Te ajut să-ți planifici ziua, să câștigi minute și să faci temele fără grabă. Cu ce începem?"}];
+  list.forEach(function(m){var b=el("div","bub "+(m.r==="u"?"me":"bot"),m.c);log.appendChild(b)});
+  log.scrollTop=log.scrollHeight;
+  var q=$("cqq");q.innerHTML="";q.hidden=!ok;
+  if(ok)QQ.forEach(function(t){var b=el("button","chip",t);b.style.setProperty("--ac","var(--time)");b.onclick=function(){csend(t)};q.appendChild(b)});
+  var cp=$("chatpar");cp.innerHTML="";
+  if(!S.chat.length)cp.appendChild(el("div","empty","Copilul nu a vorbit încă cu Timo."));
+  S.chat.slice(-8).forEach(function(m){var d=el("div","item");d.appendChild(el("div","grow",(m.r==="u"?"Copil: ":"Timo: ")+m.c));cp.appendChild(d)});
+  $("bottog").textContent=on?"Oprește asistentul":"Pornește asistentul";
+}
+function csend(text){
+  text=(text||"").trim();
+  if(!text||cbusy||!SM||S.botOn===false)return;
+  S.chat.push({r:"u",c:text});S.chat=S.chat.slice(-24);
+  var hist=S.chat.slice(-10).map(function(m){return{role:m.r==="u"?"user":"assistant",content:m.c}});
+  while(hist.length&&hist[0].role!=="user")hist.shift();
+  var last=hist[hist.length-1];
+  last.content=INSTR+"\n\n[DATE]\n"+ctx()+"\n[/DATE]\n\nMesajul copilului: "+last.content;
+  S.chat.push({r:"a",c:"…"});var idx=S.chat.length-1;
+  cbusy=true;$("cin").value="";renderChat();
+  var o={onText:function(x){S.chat[idx].c=x.text;renderChat()},modelTier:"quick",cache:false};
+  SM(hist,o).catch(function(e){if(e&&e.code==="invalid_request"){delete o.modelTier;return SM(hist,o)}throw e}).then(function(r){
+    S.chat[idx].c=(r&&r.text)||"Nu am găsit un răspuns. Mai încearcă o dată.";cbusy=false;render();
+  }).catch(function(e){
+    S.chat[idx].c=e&&e.code==="not_granted"?"Ai refuzat accesul pentru Timo. Poți încerca la următoarea deschidere.":"Nu pot răspunde acum. Încearcă din nou puțin mai târziu.";
+    cbusy=false;render();
+  });
+}
+$("csend").onclick=function(){csend($("cin").value)};
+$("cin").addEventListener("keydown",function(e){if(e.key==="Enter")csend($("cin").value)});
+$("bottog").onclick=function(){S.botOn=S.botOn===false;toast(S.botOn?"Asistentul e pornit":"Asistentul e oprit");render()};
+$("chatclr").onclick=function(){S.chat=[];toast("Conversația a fost ștearsă");render()};
+var DEMO=[{n:"acasă",lat:44.4268,lng:26.1025},{n:"școală",lat:44.4350,lng:26.0950},{n:"parc",lat:44.4200,lng:26.1100}],watchId=null;
+function dist(a,b){var r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2),y=Math.sin((b.lng-a.lng)*r/2),h=x*x+Math.cos(a.lat*r)*Math.cos(b.lat*r)*y*y;return 12742000*Math.asin(Math.sqrt(h))}
+function zoneOf(p){var z="";if(!p)return z;["home","school"].forEach(function(k){var q=S.zones[k];if(q&&dist(p,q)<=q.r)z=k});return z}
+var ZW={home:"acasă",school:"la școală"},ZL={home:"de acasă",school:"de la școală"};
+function hm(t){var d=new Date(t);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?"chiar acum":"acum "+m+" min"}
+function setLoc(p,src){
+  var z=zoneOf(p),prev=S.zoneNow||"";S.loc={lat:p.lat,lng:p.lng,acc:p.acc||0,t:Date.now(),src:src};
+  if(z!==prev){if(prev)S.locLog.unshift({t:Date.now(),x:"A plecat "+ZL[prev]});if(z)S.locLog.unshift({t:Date.now(),x:"A ajuns "+ZW[z]});S.locLog=S.locLog.slice(0,10);S.zoneNow=z}
+  render();
+}
+function startWatch(){watchId=navigator.geolocation.watchPosition(function(q){setLoc({lat:q.coords.latitude,lng:q.coords.longitude,acc:Math.round(q.coords.accuracy)},"real")},function(){},{maximumAge:60000})}
+function startGeo(){
+  if(!navigator.geolocation){toast("Acest dispozitiv nu poate partaja locația.");return}
+  navigator.geolocation.getCurrentPosition(function(q){S.locOn=true;S.locAsk=false;setLoc({lat:q.coords.latitude,lng:q.coords.longitude,acc:Math.round(q.coords.accuracy)},"real");startWatch();toast("Locația ta e partajată cu părintele")},
+    function(){toast("Locația nu e disponibilă sau nu a fost permisă aici.")},{timeout:15000});
+}
+function stopGeo(){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}S.locOn=false;toast("Nu mai partajezi locația");render()}
+function drawMap(){
+  var c=$("locmap");if(!c)return;
+  var zs=[];["home","school"].forEach(function(k){if(S.zones[k])zs.push({k:k,z:S.zones[k]})});
+  if(!S.loc&&!zs.length){c.innerHTML='<div class="empty">Nu există încă o locație. Cere copilului să partajeze sau pornește demonstrația.</div>';return}
+  var o=S.zones.home||S.loc||S.zones.school,k=Math.cos(o.lat*Math.PI/180);
+  function xy(p){return{x:(p.lng-o.lng)*111320*k,y:-(p.lat-o.lat)*110540}}
+  var m=300,pts=zs.map(function(z){return xy(z.z)});if(S.loc)pts.push(xy(S.loc));
+  pts.forEach(function(a){m=Math.max(m,Math.abs(a.x),Math.abs(a.y))});m*=1.25;var sc=100/m;
+  var g='<rect width="200" height="200" rx="16" style="fill:color-mix(in srgb,var(--time) 10%,var(--card))"/><path d="M0 100H200M100 0V200" style="stroke:var(--line);stroke-width:1"/>';
+  zs.forEach(function(z){var p=xy(z.z);g+='<circle cx="'+(100+p.x*sc)+'" cy="'+(100+p.y*sc)+'" r="'+Math.max(9,z.z.r*sc)+'" style="fill:color-mix(in srgb,var(--teme) 18%,transparent);stroke:var(--teme);stroke-width:1.5"/><text x="'+(100+p.x*sc)+'" y="'+(105+p.y*sc)+'" text-anchor="middle" font-size="14">'+(z.k==="home"?"🏠":"🏫")+'</text>'});
+  if(S.loc){var p=xy(S.loc),X=100+p.x*sc,Y=100+p.y*sc;g+='<circle cx="'+X+'" cy="'+Y+'" r="11" style="fill:var(--bad);fill-opacity:.25"/><circle cx="'+X+'" cy="'+Y+'" r="6" style="fill:var(--bad);stroke:#fff;stroke-width:2"/>'}
+  c.innerHTML='<svg viewBox="0 0 200 200" width="100%" style="max-width:320px;display:block;margin:0 auto" role="img" aria-label="Hartă schematică cu zonele și locul copilului">'+g+'</svg><div class="sub" style="text-align:center">Hartă schematică (în jur de '+Math.round(m)+' m până la margine). ● = copilul</div>';
+}
+function renderLoc(){
+  if(!$("locstat"))return;
+  var z=zoneOf(S.loc),zs=S.zones.home||S.zones.school;
+  $("locstat").textContent=!S.loc?"Locație necunoscută":z?"E "+ZW[z]:zs?"În afara zonelor marcate":"Zone nesetate";
+  $("locsub").textContent=S.loc?"Actualizat "+ago(S.loc.t)+" · "+(S.loc.src==="demo"?"demonstrație":"precizie ~"+S.loc.acc+" m"):(S.locAsk?"I-ai cerut copilului să partajeze. Aștepți răspunsul lui.":"Copilul nu partajează locația.");
+  drawMap();
+  var a=$("locopen");a.hidden=!(S.loc&&S.loc.src==="real");if(!a.hidden)a.href="https://www.openstreetmap.org/?mlat="+S.loc.lat+"&mlon="+S.loc.lng+"#map=17/"+S.loc.lat+"/"+S.loc.lng;
+  var l=$("loclog");l.innerHTML="";
+  if(!S.locLog.length)l.appendChild(el("div","empty","Nicio mișcare înregistrată încă."));
+  S.locLog.forEach(function(e){var d=el("div","item");d.appendChild(el("div","grow",e.x));d.appendChild(el("span","sub",hm(e.t)));l.appendChild(d)});
+  $("locchildtxt").textContent=S.locOn?"Părintele poate vedea unde ești. Poți opri oricând.":S.locAsk?"Părintele a cerut să-ți vadă locația. Tu alegi dacă o partajezi.":"Locația ta nu e partajată.";
+  $("locshare").textContent=S.locOn?"Oprește partajarea":"Partajează locația cu părintele";
+}
+$("locshare").onclick=function(){if(S.locOn)stopGeo();else startGeo()};
+$("locask").onclick=function(){S.locAsk=true;toast("Cererea a fost trimisă copilului");render()};
+$("locdemo").onclick=function(){
+  if(!S.zones.home)S.zones.home={lat:DEMO[0].lat,lng:DEMO[0].lng,r:150};
+  if(!S.zones.school)S.zones.school={lat:DEMO[1].lat,lng:DEMO[1].lng,r:150};
+  S.demoI=((S.demoI==null?-1:S.demoI)+1)%3;var d=DEMO[S.demoI];S.locOn=true;S.locAsk=false;
+  setLoc({lat:d.lat,lng:d.lng,acc:15},"demo");toast("Demo: copilul e la "+d.n);
+};
+[["setHome","home","Acasă"],["setSchool","school","Școala"]].forEach(function(x){$(x[0]).onclick=function(){
+  if(!S.loc){toast("Nu avem încă o locație a copilului.");return}
+  S.zones[x[1]]={lat:S.loc.lat,lng:S.loc.lng,r:150};S.zoneNow=zoneOf(S.loc);toast("„"+x[2]+"” a fost setată la locația curentă");render()}});
+$("locclr").onclick=function(){S.loc=null;S.locLog=[];S.zoneNow="";toast("Istoricul locației a fost șters");render()};
+if(S.locOn&&navigator.geolocation&&S.loc&&S.loc.src==="real"){try{startWatch()}catch(e){}}
+function party(){var e=["🎉","⭐","🌟","🎈","✨"];for(var i=0;i<16;i++){var s=el("span","conf",e[i%5]);s.style.left=Math.random()*96+"vw";s.style.animationDelay=(Math.random()*.6)+"s";document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},3200)})(s)}}
+(function (root) {
+  "use strict";
+  // MediaPipe Pose landmark indices
+  var LM = { LS: 11, RS: 12, LE: 13, RE: 14, LW: 15, RW: 16, LH: 23, RH: 24, LK: 25, RK: 26, LA: 27, RA: 28 };
+  var KEY = [LM.LS, LM.RS, LM.LE, LM.RE, LM.LW, LM.RW, LM.LH, LM.RH, LM.LK, LM.RK, LM.LA, LM.RA];
+
+  var CFG = {
+    minVis: 0.6,        // landmark confidence required for every key joint
+    smooth: 0.45,       // exponential smoothing for angles (0..1, higher = more responsive)
+    plankElbow: 150,    // arms extended: starting / top position
+    plankBody: 150,     // body straight (shoulder-hip-ankle)
+    plankFrames: 12,    // consecutive frames in plank needed to calibrate
+    startElbow: 140,    // elbow starts bending: lowering phase begins
+    downElbow: 110,     // reference depth band (kept for documentation of the cycle)
+    bottomElbow: 95,    // depth that counts as the bottom
+    riseElbow: 105,     // leaving the bottom (hysteresis below downElbow)
+    topFrames: 3,       // consecutive frames at the top needed to finish a rep
+    minRepMs: 700,      // never count two reps closer than this
+    lostFramesMax: 15,  // tolerate short tracking drops before resetting
+    horizRatio: 0.9     // body must look horizontal: |dx| >= ratio * |dy|
+  };
+
+  function angle(a, b, c) {        // angle at b, in degrees
+    var ax = a.x - b.x, ay = a.y - b.y, cx = c.x - b.x, cy = c.y - b.y;
+    var na = Math.hypot(ax, ay), nc = Math.hypot(cx, cy);
+    if (na < 1e-6 || nc < 1e-6) return null;
+    var v = Math.max(-1, Math.min(1, (ax * cx + ay * cy) / (na * nc)));
+    return Math.acos(v) * 180 / Math.PI;
+  }
+
+  function avg(vals) {
+    var v = vals.filter(function (x) { return x !== null && isFinite(x); });
+    return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null;
+  }
+
+  function allVisible(lms, minVis) {
+    for (var i = 0; i < KEY.length; i++) {
+      var p = lms[KEY[i]];
+      if (!p || (p.visibility !== undefined && p.visibility < minVis)) return false;
+    }
+    return true;
+  }
+
+  // Average elbow angle of both arms (uses whichever arm is visible)
+  function elbowAngle(lms) {
+    return avg([
+      angle(lms[LM.LS], lms[LM.LE], lms[LM.LW]),
+      angle(lms[LM.RS], lms[LM.RE], lms[LM.RW])
+    ]);
+  }
+
+  // Body straightness: angle at the hips between shoulder and ankle (180 = straight line)
+  function bodyAngle(lms) {
+    return avg([
+      angle(lms[LM.LS], lms[LM.LH], lms[LM.LA]),
+      angle(lms[LM.RS], lms[LM.RH], lms[LM.RA])
+    ]);
+  }
+
+  // Side or angled view: the body runs more horizontally than vertically in the frame
+  function isHorizontal(lms, ratio) {
+    var sx = avg([lms[LM.LS].x, lms[LM.RS].x]), sy = avg([lms[LM.LS].y, lms[LM.RS].y]);
+    var ax = avg([lms[LM.LA].x, lms[LM.RA].x]), ay = avg([lms[LM.LA].y, lms[LM.RA].y]);
+    return Math.abs(sx - ax) >= ratio * Math.abs(sy - ay);
+  }
+
+  function create(overrides) {
+    var c = Object.assign({}, CFG, overrides || {});
+    var s;
+    function fresh() {
+      return {
+        state: "WAITING_FOR_POSITION", reps: 0, elbow: null, body: null,
+        vis: true, aligned: true, calibrated: false, progress: 0,
+        plankCount: 0, topCount: 0, lostFrames: 0, depthOK: false,
+        lastRepT: -1e9, feedback: "getset", justCounted: false
+      };
+    }
+    s = fresh();
+
+    function smooth(prev, next) {
+      if (next === null) return prev;
+      return prev === null ? next : prev + c.smooth * (next - prev);
+    }
+
+    // Call once per camera frame. lms = landmarks or null/undefined when no body is found.
+    // t = timestamp in milliseconds (monotonic).
+    function step(lms, t) {
+      s.justCounted = false;
+      if (!lms || !allVisible(lms, c.minVis)) {
+        s.vis = false;
+        s.lostFrames++;
+        s.feedback = "vis";
+        if (s.lostFrames > c.lostFramesMax && s.state !== "WAITING_FOR_POSITION") {
+          s.state = "WAITING_FOR_POSITION";
+          s.plankCount = 0; s.topCount = 0; s.depthOK = false;
+          s.calibrated = false; s.progress = 0;
+        }
+        return s;
+      }
+      s.vis = true;
+      s.lostFrames = 0;
+
+      var e = elbowAngle(lms), b = bodyAngle(lms);
+      if (e === null || b === null) { s.vis = false; s.feedback = "vis"; return s; }
+      s.elbow = smooth(s.elbow, e);
+      s.body = smooth(s.body, b);
+      s.aligned = s.body >= c.plankBody;
+
+      var horiz = isHorizontal(lms, c.horizRatio);
+      var inPlank = s.elbow >= c.plankElbow && s.body >= c.plankBody && horiz;
+
+      switch (s.state) {
+        case "WAITING_FOR_POSITION":
+          s.plankCount = inPlank ? s.plankCount + 1 : 0;
+          s.progress = Math.min(1, s.plankCount / c.plankFrames);
+          if (s.plankCount >= c.plankFrames) {
+            s.state = "READY"; s.calibrated = true; s.progress = 1; s.feedback = "ready";
+          } else {
+            s.feedback = inPlank ? "hold" : "getset";
+          }
+          break;
+
+        case "READY":
+          if (s.elbow < c.startElbow) {
+            s.state = "LOWERING"; s.depthOK = false; s.feedback = "lower";
+          } else if (!horiz) {
+            s.state = "WAITING_FOR_POSITION"; s.plankCount = 0; s.progress = 0;
+            s.calibrated = false; s.feedback = "getset";
+          } else {
+            s.feedback = "ready";
+          }
+          break;
+
+        case "LOWERING":
+          if (s.elbow <= c.bottomElbow) {
+            s.state = "BOTTOM_POSITION"; s.depthOK = true; s.feedback = "bottom";
+          } else if (s.elbow >= c.plankElbow) {
+            // came back up without reaching depth: partial movement, not counted
+            s.state = "READY"; s.feedback = "partial";
+          } else {
+            s.feedback = "lowerMore";
+          }
+          break;
+
+        case "BOTTOM_POSITION":
+          if (s.elbow >= c.riseElbow) {
+            s.state = "RISING"; s.topCount = 0; s.feedback = "rise";
+          }
+          break;
+
+        case "RISING":
+          s.topCount = s.elbow >= c.plankElbow ? s.topCount + 1 : 0;
+          if (s.topCount >= c.topFrames) {
+            s.state = "REP_COMPLETED";
+            if (s.depthOK && t - s.lastRepT >= c.minRepMs) {
+              s.reps += 1; s.lastRepT = t; s.justCounted = true; s.feedback = "repDone";
+            } else {
+              s.feedback = "partial";
+            }
+          }
+          break;
+
+        case "REP_COMPLETED":
+          s.state = "READY"; s.topCount = 0; s.depthOK = false;
+          break;
+      }
+
+      if (s.calibrated && !s.aligned && s.state !== "WAITING_FOR_POSITION") {
+        s.feedback = "align";
+      }
+      return s;
+    }
+
+    function reset() {
+      s = fresh();
+      return s;
+    }
+
+    return { step: step, reset: reset, state: function () { return s; }, config: c };
+  }
+
+  var api = { create: create, CFG: CFG, LM: LM, KEY: KEY, angle: angle };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.PushLogic = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+(function () {
+  "use strict";
+  var POSE_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/";
+  var MSG = {
+    vis: "Nu îți vedem tot corpul. Ajustează camera, cu tot corpul în cadru.",
+    getset: "Pune-te în poziția de flotare, cu corpul drept, vizibil din lateral.",
+    hold: "Bine! Ține poziția și stai drept.",
+    ready: "Bine! Ține poziția de start. Poți începe.",
+    lower: "Coboară încet.",
+    lowerMore: "Coboară puțin mai jos.",
+    bottom: "Bine, acum împinge înapoi.",
+    rise: "Împinge până la capăt.",
+    repDone: "Foarte bine! Ai terminat o repetare.",
+    partial: "Nu contează. Încearcă o repetare completă.",
+    align: "Ține corpul drept, fără să lași șoldurile în jos."
+  };
+  var CONN = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+  var P = { pose: null, poseLoading: null, stream: null, running: false, paused: false,
+            facing: "environment", sm: null, showSkel: true, busy: false, raf: 0,
+            hold: null, lastReps: 0 };
+
+  function pe(id) { return document.getElementById(id); }
+  function vis(p) { return p && p.visibility !== undefined ? p.visibility : 1; }
+
+  function loadPose() {
+    if (P.pose) return Promise.resolve(P.pose);
+    if (P.poseLoading) return P.poseLoading;
+    P.poseLoading = new Promise(function (resolve, reject) {
+      var sc = document.createElement("script");
+      sc.src = POSE_URL + "pose.js";
+      sc.onload = function () {
+        try {
+          var pose = new Pose({ locateFile: function (f) { return POSE_URL + f; } });
+          pose.setOptions({ modelComplexity: 1, smoothLandmarks: true, enableSegmentation: false,
+                            minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+          pose.onResults(onResults);
+          P.pose = pose;
+          resolve(pose);
+        } catch (e) { P.poseLoading = null; reject(e); }
+      };
+      sc.onerror = function () { P.poseLoading = null; reject(new Error("pose-load")); };
+      document.head.appendChild(sc);
+    });
+    return P.poseLoading;
+  }
+
+  function startCam() {
+    return navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: P.facing }, width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    }).then(function (st) {
+      P.stream = st;
+      var v = pe("pvid");
+      v.muted = true; v.playsInline = true; v.srcObject = st;
+      return v.play().catch(function () {});
+    });
+  }
+
+  function stopCam() {
+    P.running = false;
+    cancelAnimationFrame(P.raf);
+    if (P.stream) { P.stream.getTracks().forEach(function (t) { t.stop(); }); P.stream = null; }
+    var v = pe("pvid"); if (v) v.srcObject = null;
+  }
+
+  function applyMirror() {
+    pe("pushcam").classList.toggle("mirror", P.facing === "user");
+  }
+
+  function frame() {
+    if (!P.running) return;
+    var v = pe("pvid");
+    if (!P.busy && P.pose && v.readyState >= 2) {
+      P.busy = true;
+      P.pose.send({ image: v }).catch(function () {}).then(function () { P.busy = false; });
+    }
+    P.raf = requestAnimationFrame(frame);
+  }
+
+  function onResults(r) {
+    if (!P.running) return;
+    var lms = r.poseLandmarks || null;
+    drawOverlay(lms);
+    if (P.paused || !P.sm) return;
+    var s = P.sm.step(lms, performance.now());
+    renderPush(s);
+  }
+
+  function drawOverlay(lms) {
+    var c = pe("pcan"), v = pe("pvid"), box = pe("pushcam");
+    var W = box.clientWidth, H = box.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) {
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    }
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (!lms || !P.showSkel) return;
+    var vw = v.videoWidth || 640, vh = v.videoHeight || 480;
+    var sc = Math.max(W / vw, H / vh), ox = (W - vw * sc) / 2, oy = (H - vh * sc) / 2;
+    function pt(p) { return [ox + p.x * vw * sc, oy + p.y * vh * sc]; }
+    ctx.lineCap = "round"; ctx.lineWidth = 3; ctx.strokeStyle = "rgba(61,214,207,0.95)";
+    CONN.forEach(function (pair) {
+      var a = lms[pair[0]], b = lms[pair[1]];
+      if (!a || !b || vis(a) < 0.4 || vis(b) < 0.4) return;
+      var p1 = pt(a), p2 = pt(b);
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+    });
+    PushLogic.KEY.forEach(function (i) {
+      var p = lms[i]; if (!p || vis(p) < 0.4) return;
+      var q = pt(p);
+      ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff"; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = "#0A7F80"; ctx.stroke();
+    });
+  }
+
+  function renderPush(s) {
+    var num = pe("pnum");
+    if (s.reps !== P.lastReps) {
+      num.textContent = String(s.reps);
+      num.classList.remove("bump"); void num.offsetWidth; num.classList.add("bump");
+      P.hold = { key: "repDone", until: performance.now() + 1600 };
+      P.lastReps = s.reps;
+    }
+    if (s.feedback === "partial" && (!P.hold || P.hold.key !== "partial")) {
+      P.hold = { key: "partial", until: performance.now() + 1400 };
+    }
+    pe("pSend").disabled = s.reps < 1;
+
+    var cal = pe("pcal");
+    if (!s.calibrated) {
+      cal.hidden = false;
+      pe("pcalTxt").textContent = "Calibrare: ține poziția de flotare, cu corpul drept.";
+      pe("pcalBar").style.width = Math.round(s.progress * 100) + "%";
+    } else {
+      cal.hidden = true;
+    }
+
+    var text;
+    if (P.paused) text = "Pauză. Apasă „Reia” ca să continui.";
+    else if (!s.vis) text = MSG.vis;
+    else if (s.feedback === "align") text = MSG.align;
+    else if (P.hold && performance.now() < P.hold.until && s.calibrated) text = MSG[P.hold.key];
+    else text = MSG[s.feedback] || MSG.getset;
+    pe("pfb").textContent = text;
+  }
+
+  function beginRun() {
+    P.sm = PushLogic.create();
+    P.paused = false; P.lastReps = 0; P.hold = null;
+    pe("pPause").textContent = "Pauză";
+    P.running = true;
+    cancelAnimationFrame(P.raf);
+    P.raf = requestAnimationFrame(frame);
+  }
+
+  function showCamError(e) {
+    var msg;
+    if (e && e.name === "NotAllowedError")
+      msg = "Camera este blocată. Deschide setările browserului sau ale telefonului, permite camera pentru acest site, apoi apasă din nou „Pornește camera”.";
+    else if (e && (e.name === "NotFoundError" || e.name === "OverconstrainedError"))
+      msg = "Nu am găsit o cameră pe acest dispozitiv.";
+    else if (e && e.message === "pose-load")
+      msg = "Nu am putut încărca modelul de recunoaștere. Verifică conexiunea la internet și încearcă din nou.";
+    else
+      msg = "Camera nu a pornit. Încearcă din nou.";
+    pe("pushErr").textContent = msg;
+  }
+
+  function start() {
+    pe("pushErr").textContent = "";
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      pe("pushErr").textContent = "Acest browser nu permite accesul la cameră. Încearcă Safari sau Chrome, actualizate.";
+      return;
+    }
+    var btn = pe("pushStart");
+    btn.disabled = true; btn.textContent = "Se pornește…";
+    loadPose()
+      .then(function () { return startCam(); })
+      .then(function () {
+        pe("pushSetup").hidden = true;
+        pe("pushRun").hidden = false;
+        applyMirror();
+        beginRun();
+      })
+      .catch(function (e) { stopCam(); showCamError(e); })
+      .then(function () { btn.disabled = false; btn.textContent = "Pornește camera"; });
+  }
+
+  function stop() {
+    stopCam();
+    P.sm = null;
+    pe("pushRun").hidden = true;
+    pe("pushSetup").hidden = false;
+  }
+
+  function togglePause() {
+    P.paused = !P.paused;
+    pe("pPause").textContent = P.paused ? "Reia" : "Pauză";
+    if (P.sm) renderPush(P.sm.state());
+  }
+
+  function resetCount() {
+    if (!P.sm) return;
+    P.sm.reset(); P.lastReps = 0; P.hold = null;
+    pe("pnum").textContent = "0";
+    renderPush(P.sm.state());
+  }
+
+  function switchCam() {
+    P.facing = P.facing === "environment" ? "user" : "environment";
+    stopCam();
+    applyMirror();
+    startCam().then(function () { beginRun(); })
+      .catch(function (e) { stopCam(); showCamError(e); });
+  }
+
+  function toggleSkel() {
+    P.showSkel = !P.showSkel;
+    pe("pSkel").textContent = P.showSkel ? "Ascunde scheletul" : "Arată scheletul";
+  }
+
+  function sendToParent() {
+    var reps = P.sm ? P.sm.state().reps : 0;
+    if (reps < 1) return;
+    var rw = (S.rewards || []).find(function (r) { return r.n === "Flotări"; }) || { n: "Flotări", q: 10, u: "flotări", m: 5 };
+    var units = Math.floor(reps / rw.q);
+    if (units < 1) { toast("Ai nevoie de cel puțin " + rw.q + " flotări ca să câștigi minute. Ai făcut " + reps + "."); return; }
+    var m = units * rw.m;
+    S.reqs.push({ id: S.nid++, t: "sport", o: rw.n, d: reps + " " + rw.u + " (contorizate cu camera)",
+                  q: (units * rw.q) + " " + rw.u, m: m, e: m, h: false, st: "p" });
+    resetCount();
+    stop();
+    toast("Trimis. Așteaptă confirmarea părintelui.");
+    page("home");
+  }
+
+  // Wire up controls (the elements exist in the markup)
+  pe("pushStart").onclick = start;
+  pe("pPause").onclick = togglePause;
+  pe("pReset").onclick = resetCount;
+  pe("pCam").onclick = switchCam;
+  pe("pSkel").onclick = toggleSkel;
+  pe("pSend").onclick = sendToParent;
+  pe("pStop").onclick = function () { stop(); page("act"); };
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
+
+  window.PushUI = { stop: stop };
+})();
+
+var AU_ICON={"screen": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"3\"/><path d=\"M10.5 18.5h3\"/></svg>", "patterns": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 17.5 9 12l4 3.5 7.5-8\"/><path d=\"M15.5 7.5h5v5\"/></svg>", "insights": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 18.5h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2v.5h5V16c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z\"/></svg>", "reports": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"3.5\" width=\"15\" height=\"17\" rx=\"3\"/><path d=\"M8.5 15.5v-3M12 15.5v-6M15.5 15.5v-4\"/></svg>", "alerts": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>"};
+var AU_DEF={on:true,items:{screen:true,patterns:true,insights:true,reports:true,alerts:true},rep:"both",sens:"med"};
+var AU_ITEMS=[
+ {k:"screen",n:"Timp de ecran",d:"Măsoară singur cât stai pe telefon și în ce aplicații. Aici este simulat.",ac:"var(--time)"},
+ {k:"patterns",n:"Tipare de utilizare",d:"Obiceiuri care se repetă de la o zi la alta.",ac:"var(--teme)"},
+ {k:"insights",n:"Recomandări",d:"Sugestii scurte pe baza obiceiurilor.",ac:"var(--sport)"},
+ {k:"reports",n:"Rapoarte automate",d:"Rezumat zilnic, generat singur la miezul nopții.",ac:"var(--treburi)"},
+ {k:"alerts",n:"Alerte la limită",d:"Te anunță când se termină timpul de azi.",ac:"var(--citit)"}
+];
+var AU_APPS={video:"YouTube",games:"Roblox",social:"Instagram",edu:"Duolingo"};
+var AU_SEQ=["video","games","social","video","edu","social","games"];
+var AU_TICK_MS=15000,AU_TIMER=0;
+var AU_SENS={low:{n:"Scăzută",t:40},med:{n:"Medie",t:20},high:{n:"Ridicată",t:10}};
+var AU_REP={day:"Zilnic",week:"Săptămânal",both:"Ambele"};
+var AU_LOGC={screen:"var(--time)",patterns:"var(--teme)",reports:"var(--treburi)",alerts:"var(--citit)"};
+function auState(){
+  if(!S.auto||!S.auto.items)S.auto=JSON.parse(JSON.stringify(AU_DEF));
+  Object.keys(AU_DEF.items).forEach(function(k){if(S.auto.items[k]===undefined)S.auto.items[k]=true});
+  if(!AU_SENS[S.auto.sens])S.auto.sens="med";
+  if(!AU_REP[S.auto.rep])S.auto.rep="both";
+  if(!Array.isArray(S.autoLog))S.autoLog=[];
+  return S.auto;
+}
+function auFmt(m){m=Math.max(0,Math.round(m));var h=Math.floor(m/60),r=m%60;return h?(h+" h"+(r?" "+r+" min":"")):(r+" min")}
+function auTotal(){return S.limit+S.bonus}
+function auAvg(){var h=(S.hist||[]).slice(-7).filter(function(x){return x.used>0});if(!h.length)return 0;return Math.round(h.reduce(function(a,x){return a+x.used},0)/h.length)}
+function auMost(){var best=null;Object.keys(S.apps).forEach(function(k){var u=S.apps[k].used||0;if(u>0&&(!best||u>best.used))best={k:k,used:u}});return best}
+function auLog(k,x){S.autoLog.unshift({t:hm(Date.now()),k:k,x:x});S.autoLog=S.autoLog.slice(0,8)}
+function auHasRoom(k){return k==="edu"||(S.apps[k].used<S.apps[k].lim&&S.used<auTotal()&&!quiet())}
+function auNext(i){for(var j=1;j<=AU_SEQ.length;j++){var k=AU_SEQ[(i+j)%AU_SEQ.length];if(auHasRoom(k))return{k:k,i:(i+j)%AU_SEQ.length}}return{k:"edu",i:i}}
+function auStart(n){S.autoCur={k:n.k,i:n.i,min:0,len:5+Math.floor(Math.random()*8)}}
+function auEnd(){var c=S.autoCur;if(c&&c.min>0)auLog("screen",AU_APPS[c.k]+" · "+c.min+" min"+(c.k==="edu"?" (educativ)":""))}
+function auSetSwitch(b,on,label){b.setAttribute("aria-checked",on?"true":"false");b.setAttribute("aria-label",label+(on?" pornit":" oprit"))}
+function auChips(id,map,cur,set){
+  var c=$(id);c.innerHTML="";
+  Object.keys(map).forEach(function(k){
+    var b=document.createElement("button");b.className="chip";b.type="button";
+    b.textContent=typeof map[k]==="string"?map[k]:map[k].n;
+    b.setAttribute("aria-pressed",k===cur?"true":"false");
+    b.onclick=function(){set(k);render()};
+    c.appendChild(b);
+  });
+}
+function auTick(){
+  var a=auState();
+  if(!(a.on&&a.items.screen)||document.hidden)return;
+  if(S.autoLast&&Date.now()-S.autoLast<AU_TICK_MS-1000)return; // another open device already counted this minute
+  S.autoLast=Date.now();
+  rollover();
+  if(!S.autoCur||!AU_APPS[S.autoCur.k])auStart(auNext(-1));
+  var c=S.autoCur;
+  if(!auHasRoom(c.k)){
+    var why=c.k!=="edu"&&S.apps[c.k].used>=S.apps[c.k].lim&&S.used<auTotal()?"Limita pentru "+S.apps[c.k].n+" a fost atinsă":"";
+    auEnd();if(why&&a.items.alerts)auLog("alerts",why);
+    auStart(auNext(c.i));c=S.autoCur;
+  }
+  c.min++;S.apps[c.k].used++;
+  if(c.k!=="edu")S.used=Math.min(auTotal(),S.used+1);
+  if(a.items.alerts&&S.used>=auTotal()&&!S.autoAlerted){S.autoAlerted=true;auLog("alerts","Alertă: timpul de azi s-a terminat");toast("Timpul de azi s-a terminat. Merg doar aplicațiile educative.")}
+  if(c.min>=c.len){auEnd();auStart(auNext(c.i))}
+  render();
+  ["auToday","auNowMin","left"].forEach(function(id){var e=$(id);if(e){e.classList.remove("au-tick");void e.offsetWidth;e.classList.add("au-tick")}});
+}
+function renderAuto(){
+  if(!$("auMaster"))return;
+  var a=auState(),sec=$("pg-act"),total=auTotal(),avg=auAvg(),most=auMost(),c=S.autoCur;
+  sec.classList.toggle("au-paused",!a.on);
+  auSetSwitch($("auMaster"),a.on,"Automatizare");
+  $("auStatus").textContent=a.on?"Activă":"În pauză";
+  var n=AU_ITEMS.filter(function(x){return a.items[x.k]}).length;
+  $("auStatusTxt").textContent=a.on?(n+" din "+AU_ITEMS.length+" sisteme pornite"):"Nimic nu rulează până o pornești din nou.";
+
+  var live=a.on&&a.items.screen;
+  $("auLiveOn").hidden=!live;$("auLiveOff").hidden=live;
+  $("auLiveOff").textContent=!a.on?"Automatizarea este în pauză. Timpul nu se mai măsoară.":"Timpul de ecran este oprit. Pornește-l mai jos ca să se măsoare singur.";
+  $("auNowApp").textContent=c?AU_APPS[c.k]:"Se pornește…";
+  $("auNowMin").textContent=c?c.min+" min":"";
+  $("auToday").textContent=auFmt(S.used);
+  var pct=avg?Math.round((S.used-avg)/avg*100):null;
+  $("auVsAvg").textContent=pct===null?"—":(pct>=0?"+":"")+pct+"%";
+  $("auLimitTxt").textContent=auFmt(total);
+  $("auGoal").style.width=(total?Math.min(100,Math.round(S.used/total*100)):100)+"%";
+  $("auGoal").style.background=S.used>=total?"var(--bad)":"";
+
+  var ins=[],thr=AU_SENS[a.sens].t,on=a.on&&a.items.screen;
+  if(on&&a.items.alerts&&S.used>=total)ins.push({ac:"var(--bad)",ic:"alerts",h:"Timpul de azi s-a terminat",t:"Ai folosit toate cele "+auFmt(total)+". Merg doar aplicațiile educative."});
+  if(on&&a.items.alerts&&pct!==null&&pct>=thr)ins.push({ac:"var(--bad)",ic:"alerts",h:"Utilizare neobișnuit de mare",t:"Azi "+auFmt(S.used)+", cu "+pct+"% peste media ta de "+auFmt(avg)+"."});
+  if(on&&a.items.insights&&most)ins.push({ac:"var(--sport)",ic:"insights",h:"Cea mai folosită aplicație",t:AU_APPS[most.k]+", "+most.used+" min azi."});
+  if(on&&a.items.patterns){var hd=(S.hist||[]).filter(function(x){return x.used>0}).length;
+    ins.push({ac:"var(--teme)",ic:"patterns",h:"Tipare",t:hd>=3?"În medie, "+auFmt(avg)+" pe zi în ultimele "+Math.min(7,hd)+" zile.":"Tiparele apar după 3 zile de măsurare. Mai sunt "+(3-hd)+"."})}
+  if(on&&a.items.insights&&a.items.patterns&&most&&most.k!=="edu"&&most.used>=20)ins.push({ac:"var(--time)",ic:"insights",h:"Recomandare",t:"Fă o pauză scurtă după 20 de minute de "+AU_APPS[most.k]+"."});
+  var ic=$("auInsights");ic.innerHTML="";
+  if(!ins.length){var e=document.createElement("div");e.className="empty";e.textContent=!a.on?"Automatizarea este în pauză.":!a.items.screen?"Observațiile pornesc din timpul de ecran. Pornește-l mai jos.":"Încă nu sunt observații. Apar pe măsură ce se măsoară timpul.";ic.appendChild(e)}
+  ins.forEach(function(x,i){
+    var d=document.createElement("div");d.className="au-ins";d.style.setProperty("--ac",x.ac);d.style.animationDelay=(i*.05)+"s";
+    d.innerHTML='<span class="au-h-ico">'+AU_ICON[x.ic]+'</span><div><b></b><span></span></div>';
+    d.querySelector("b").textContent=x.h;d.querySelector("span:last-child").textContent=x.t;
+    ic.appendChild(d);
+  });
+
+  var it=$("auItems");it.innerHTML="";
+  AU_ITEMS.forEach(function(x){
+    var on2=a.items[x.k],row=document.createElement("div");
+    row.className="au-item"+(on2&&a.on?"":" off");row.style.setProperty("--ac",x.ac);
+    row.innerHTML='<span class="ai">'+AU_ICON[x.k]+'</span><div class="grow"><b></b><div class="sub"></div></div>';
+    row.querySelector("b").textContent=x.n;row.querySelector(".sub").textContent=x.d;
+    var t=document.createElement("button");t.className="tg";t.type="button";t.setAttribute("role","switch");
+    auSetSwitch(t,on2,x.n);t.disabled=!a.on;
+    t.onclick=function(){a.items[x.k]=!a.items[x.k];if(x.k==="screen"&&!a.items.screen){auEnd();S.autoCur=null}render();toast(x.n+(a.items[x.k]?" pornit.":" oprit."))};
+    row.appendChild(t);it.appendChild(row);
+  });
+
+  var H=(S.autoLog||[]).filter(function(h){return a.on&&a.items[h.k]});
+  var hc=$("auHist");hc.innerHTML="";
+  if(!H.length){var e2=document.createElement("div");e2.className="empty";e2.textContent=!a.on?"Automatizarea este în pauză.":"Încă nimic detectat azi. Sesiunile apar aici singure.";hc.appendChild(e2)}
+  H.forEach(function(h){
+    var r=document.createElement("div");r.className="au-hist";r.style.setProperty("--ac",AU_LOGC[h.k]||"var(--time)");
+    r.innerHTML='<span class="au-h-ico">'+(AU_ICON[h.k]||AU_ICON.screen)+'</span><span class="grow"></span><time></time>';
+    r.querySelector(".grow").textContent=h.x;r.querySelector("time").textContent=h.t;hc.appendChild(r);
+  });
+
+  $("auLim").textContent=auFmt(total);
+  auChips("auRep",AU_REP,a.rep,function(k){a.rep=k});
+  auChips("auSens",AU_SENS,a.sens,function(k){a.sens=k});
+  $("auSensTxt").textContent="Alertă când ziua trece cu peste "+thr+"% de media ta.";
+}
+$("auMaster").onclick=function(){var a=auState();a.on=!a.on;if(!a.on){auEnd();S.autoCur=null}render();toast(a.on?"Automatizare pornită.":"Automatizare în pauză. Timpul nu se mai măsoară.")};
+AU_TIMER=setInterval(auTick,AU_TICK_MS);
+render();
+startSync();
+</script>
+</body>
+</html>
