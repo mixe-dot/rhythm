@@ -389,7 +389,7 @@ main{padding-top:0}
 </header>
 <noscript><div class="nojs" role="alert"><b>Butoanele nu merg în acest vizualizator.</b>
 Aplicația a fost deschisă într-o previzualizare care nu rulează aplicații (de exemplu, din Fișiere, din e-mail sau dintr-o aplicație de chat).
-Deschide fișierul în <b>Chrome</b> sau <b>Safari</b>, sau intră pe <b>mixe-dot.github.io/rhythm</b>.</div></noscript>
+Deschide fișierul în <b>Chrome</b> sau <b>Safari</b>, sau atinge <a href="https://mixe-dot.github.io/rhythm/" style="color:#fff;font-weight:800">mixe-dot.github.io/rhythm</a>.</div></noscript>
 <div class="pagehead"><h1 id="pgTitle">Bună seara</h1><div class="sub" id="pgSub"></div></div>
 <div class="cheer" id="cheer" role="status"></div>
 
@@ -764,8 +764,8 @@ function render(){
   rl.forEach(function(x){var b=el("button","chip",x.n+": "+x.q+" "+x.u+" = "+x.m+" min");b.style.setProperty("--ac","var(--"+S.type+")");b.setAttribute("aria-pressed",x.id===S.rw);b.onclick=function(){S.rw=S.rw===x.id?0:x.id;S.reps=1;render()};rb.appendChild(b)});
   $("det").placeholder=cfg.ph;
   $("hwbox").hidden=S.type!=="teme";
-  $("ask").disabled=busy||!SM;
-  $("asknote").textContent=SM?(helped?"Ai cerut ajutor. Părintele va vedea asta, iar tema tot trebuie confirmată.":"Încearcă mai întâi singur. Dacă te blochezi, cere o explicație."):"Explicațiile nu sunt disponibile în această vizualizare.";
+  $("ask").disabled=busy||!SM;$("ask").hidden=!SM;
+  $("asknote").textContent=SM?(helped?"Ai cerut ajutor. Părintele va vedea asta, iar tema tot trebuie confirmată.":"Încearcă mai întâi singur. Dacă te blochezi, cere o explicație."):"Explicațiile pas cu pas folosesc AI și merg doar în versiunea din Claude.";
   var e,room=Math.max(0,S.cap-S.bonus);
   if(rc){e=S.reps*rc.m;$("mins").textContent=S.reps*rc.q;$("minu").textContent=rc.u}
   else{e=earn(S.type,S.mins);$("mins").textContent=S.mins;$("minu").textContent="min"}
@@ -936,6 +936,12 @@ $("pin").addEventListener("keydown",function(e){if(e.key==="Enter")tryPin()});
 $("lock").onclick=function(){S.unlocked=false;render()};
 
 var SUBJ=["Matematică","Română","Engleză","Istorie","Științe","Geografie"];
+var QB={"Matematică": {"mici": [["Cât face 7 × 8?", ["56", "54", "48", "64"], 0], ["Cât face 45 + 38?", ["83", "73", "82", "93"], 0], ["Cât face 100 − 37?", ["63", "73", "67", "53"], 0], ["Cât este jumătate din 18?", ["9", "8", "6", "12"], 0], ["Câte minute are o oră?", ["60", "100", "30", "24"], 0], ["Cât face 36 : 4?", ["9", "8", "6", "7"], 0]], "mari": [["Cât este 3/4 din 20?", ["15", "12", "16", "5"], 0], ["Cât face (−5) + 8?", ["3", "−3", "13", "−13"], 0], ["Care este aria unui pătrat cu latura de 6 cm?", ["36 cm²", "24 cm²", "12 cm²", "30 cm²"], 0], ["Cât face 2³?", ["8", "6", "9", "5"], 0], ["Cât este 25% din 80?", ["20", "25", "40", "16"], 0], ["Cât fac împreună unghiurile unui triunghi?", ["180°", "360°", "90°", "270°"], 0]]}, "Română": {"mici": [["Care cuvânt este un substantiv?", ["casă", "frumos", "aleargă", "repede"], 0], ["Care este antonimul cuvântului „cald”?", ["rece", "fierbinte", "călduț", "moale"], 0], ["Câte silabe are cuvântul „fereastră”?", ["3", "2", "4", "5"], 0], ["Ce semn punem la sfârșitul unei întrebări?", ["?", "!", ".", ","], 0], ["Care este sinonimul cuvântului „vesel”?", ["bucuros", "trist", "supărat", "obosit"], 0], ["Care este pluralul corect al cuvântului „carte”?", ["cărți", "carți", "cartii", "cărtii"], 0]], "mari": [["Cine a scris poezia „Luceafărul”?", ["Mihai Eminescu", "Ion Creangă", "George Coșbuc", "Tudor Arghezi"], 0], ["Cine a scris „Amintiri din copilărie”?", ["Ion Creangă", "Mihai Eminescu", "Ion Luca Caragiale", "Ioan Slavici"], 0], ["În propoziția „Copilul citește o carte.”, care este predicatul?", ["citește", "copilul", "o carte", "carte"], 0], ["Ce figură de stil este „ochi ca cerul”?", ["comparație", "epitet", "personificare", "enumerație"], 0], ["Ce parte de vorbire este cuvântul „repede” în „El aleargă repede”?", ["adverb", "adjectiv", "verb", "substantiv"], 0], ["Care variantă este scrisă corect?", ["Nu-l văd.", "Nu l văd.", "Nul văd.", "Nu-l vad."], 0]]}, "Engleză": {"mici": [["Ce înseamnă „dog”?", ["câine", "pisică", "cal", "pește"], 0], ["Cum se spune „roșu” în engleză?", ["red", "blue", "green", "yellow"], 0], ["Ce înseamnă „thank you”?", ["mulțumesc", "te rog", "bună", "la revedere"], 0], ["Ce număr este „seven”?", ["7", "6", "8", "11"], 0], ["Ce înseamnă „apple”?", ["măr", "pară", "banană", "portocală"], 0], ["Cum se spune „școală” în engleză?", ["school", "house", "book", "street"], 0]], "mari": [["Care este trecutul verbului „go”?", ["went", "goed", "gone", "going"], 0], ["Completează: „She ___ a student.”", ["is", "are", "am", "be"], 0], ["Care este pluralul lui „child”?", ["children", "childs", "childes", "child"], 0], ["Completează: „I have lived here ___ 2020.”", ["since", "for", "from", "at"], 0], ["Care este opusul lui „expensive”?", ["cheap", "big", "rich", "early"], 0], ["Completează: „Yesterday I ___ football.”", ["played", "play", "plays", "playing"], 0]]}, "Istorie": {"mici": [["Ziua Națională a României este pe:", ["1 Decembrie", "24 Ianuarie", "1 Mai", "10 Mai"], 0], ["În ce an a avut loc Unirea Principatelor (Mica Unire)?", ["1859", "1918", "1877", "1989"], 0], ["Cine a fost primul domnitor al Principatelor Unite?", ["Alexandru Ioan Cuza", "Mihai Viteazul", "Ștefan cel Mare", "Carol I"], 0], ["Ce domnitor a ctitorit Mănăstirea Putna?", ["Ștefan cel Mare", "Mihai Viteazul", "Vlad Țepeș", "Mircea cel Bătrân"], 0], ["În ce an a avut loc Marea Unire?", ["1918", "1859", "1600", "1944"], 0], ["Ce culori are steagul României?", ["albastru, galben, roșu", "roșu, alb, verde", "alb, albastru, roșu", "verde, galben, roșu"], 0]], "mari": [["Ce domnitor a unit pentru prima dată Țara Românească, Transilvania și Moldova, în 1600?", ["Mihai Viteazul", "Ștefan cel Mare", "Alexandru Ioan Cuza", "Vlad Țepeș"], 0], ["În ce an a avut loc Revoluția din România?", ["1989", "1990", "1918", "1948"], 0], ["Când a avut loc Războiul de Independență al României?", ["1877–1878", "1914–1918", "1859", "1821"], 0], ["Ce rege conducea România în anul Marii Uniri?", ["Ferdinand I", "Carol I", "Mihai I", "Carol al II-lea"], 0], ["Cine i-a condus pe daci în războaiele cu romanii din 101–106?", ["Decebal", "Burebista", "Traian", "Dromihete"], 0], ["Ce împărat roman a cucerit Dacia?", ["Traian", "Augustus", "Nero", "Hadrian"], 0]]}, "Științe": {"mici": [["Câte picioare are un păianjen?", ["8", "6", "4", "10"], 0], ["La ce temperatură îngheață apa?", ["0 °C", "10 °C", "100 °C", "−10 °C"], 0], ["Care este cea mai apropiată stea de Pământ?", ["Soarele", "Luna", "Steaua Polară", "Marte"], 0], ["Care dintre aceste animale este mamifer?", ["delfinul", "rechinul", "crocodilul", "vulturul"], 0], ["Ce organ pompează sângele în corp?", ["inima", "plămânii", "stomacul", "ficatul"], 0], ["Câte anotimpuri are un an?", ["4", "2", "3", "12"], 0]], "mari": [["Care este formula chimică a apei?", ["H₂O", "CO₂", "O₂", "NaCl"], 0], ["Ce gaz eliberează plantele în fotosinteză?", ["oxigen", "dioxid de carbon", "azot", "hidrogen"], 0], ["Care este unitatea de măsură a forței?", ["newtonul", "joule-ul", "wattul", "kilogramul"], 0], ["Care este cea mai mică unitate vie a unui organism?", ["celula", "atomul", "organul", "țesutul"], 0], ["Care este cea mai mare planetă din Sistemul Solar?", ["Jupiter", "Saturn", "Pământul", "Marte"], 0], ["La ce temperatură fierbe apa la nivelul mării?", ["100 °C", "90 °C", "0 °C", "120 °C"], 0]]}, "Geografie": {"mici": [["Care este capitala României?", ["București", "Cluj-Napoca", "Iași", "Timișoara"], 0], ["Ce fluviu mare trece prin sudul României?", ["Dunărea", "Mureșul", "Oltul", "Prutul"], 0], ["În ce mare se varsă Dunărea?", ["Marea Neagră", "Marea Mediterană", "Marea Roșie", "Marea Baltică"], 0], ["Ce munți străbat România?", ["Carpații", "Alpii", "Himalaya", "Pirineii"], 0], ["În ce parte răsare Soarele?", ["est", "vest", "nord", "sud"], 0], ["Care este cel mai mare ocean?", ["Oceanul Pacific", "Oceanul Atlantic", "Oceanul Indian", "Oceanul Arctic"], 0]], "mari": [["Care este cel mai înalt vârf din România?", ["Moldoveanu", "Negoiu", "Omu", "Ceahlău"], 0], ["Care este cel mai mare continent?", ["Asia", "Africa", "Europa", "America de Nord"], 0], ["Care este capitala Franței?", ["Paris", "Lyon", "Roma", "Madrid"], 0], ["În ce județ se află cea mai mare parte a Deltei Dunării?", ["Tulcea", "Constanța", "Galați", "Brăila"], 0], ["Care este cel mai lung fluviu din Europa?", ["Volga", "Dunărea", "Rinul", "Niprul"], 0], ["Ce împarte Ecuatorul?", ["emisfera nordică de cea sudică", "emisfera estică de cea vestică", "Europa de Asia", "Polul Nord de Polul Sud"], 0]]}};
+function offlineQuiz(){
+  var band=Q.cls<=4?"mici":"mari",pool=(QB[Q.subj]||QB["Matematică"])[band].slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t}
+  return pool.slice(0,5).map(function(x){var z=shuf(x[1].slice(),x[2]);return{q:x[0],o:z.o,a:z.a,e:"Răspunsul corect: "+x[1][x[2]]+"."}});
+}
 var Q={subj:"Matematică",cls:4,items:[],i:0,sc:0,st:"setup",loading:false,picked:-1,win:0};
 function qleft(){return Math.max(0,Math.min(S.qcap-S.qearned,S.cap-S.bonus))}
 function shuf(o,a){var ix=o.map(function(_,i){return i});for(var i=ix.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ix[i];ix[i]=ix[j];ix[j]=t}return{o:ix.map(function(k){return o[k]}),a:ix.indexOf(a)}}
@@ -944,9 +950,9 @@ function renderQuiz(){
   var sb=$("qsubj");sb.innerHTML="";
   SUBJ.forEach(function(x){var b=el("button","chip",x);b.style.setProperty("--ac","var(--teme)");b.setAttribute("aria-pressed",x===Q.subj);b.onclick=function(){Q.subj=x;renderQuiz()};sb.appendChild(b)});
   $("qc").textContent=Q.cls;
-  $("qgo").disabled=Q.loading||!SM;
-  $("qgo").textContent=Q.loading?"Pregătesc întrebările…":"Generează quiz de 5 întrebări";
-  $("qnote").textContent=SM?"Primești "+S.qrate+" min pentru fiecare răspuns corect. Mai poți câștiga azi din quiz-uri: "+qleft()+" min.":"Quiz-urile nu sunt disponibile în această vizualizare.";
+  $("qgo").disabled=Q.loading;$("qtopic").hidden=!SM;
+  $("qgo").textContent=Q.loading?"Pregătesc întrebările…":SM?"Generează quiz de 5 întrebări":"Începe quiz-ul";
+  $("qnote").textContent=SM?"Primești "+S.qrate+" min pentru fiecare răspuns corect. Mai poți câștiga azi din quiz-uri: "+qleft()+" min.":"Întrebări din aplicație pentru clasele "+(Q.cls<=4?"1–4":"5–8")+". Primești "+S.qrate+" min pentru fiecare răspuns corect. Mai poți câștiga azi: "+qleft()+" min.";
   if(Q.st==="play"){
     var it=Q.items[Q.i];
     $("qprog").textContent="Întrebarea "+(Q.i+1)+" din "+Q.items.length+" · "+Q.subj+", clasa "+Q.cls;
@@ -990,7 +996,8 @@ $("qp").onclick=function(){Q.cls=Math.min(8,Q.cls+1);renderQuiz()};
 $("qagain").onclick=function(){Q.st="setup";renderQuiz()};
 $("qhome").onclick=function(){Q.st="setup";page("home")};
 $("qgo").onclick=function(){
-  if(!SM||Q.loading)return;
+  if(Q.loading)return;
+  if(!SM){Q.items=offlineQuiz();Q.i=0;Q.sc=0;Q.picked=-1;Q.st="play";$("qerr").textContent="";renderQuiz();return}
   Q.loading=true;$("qerr").textContent="";renderQuiz();
   var topic=$("qtopic").value.trim();
   var p="Creează un quiz de 5 întrebări pentru un copil din clasa "+Q.cls+", la materia "+Q.subj+(topic?", pe subiectul: "+topic:", cu subiecte variate din programa școlară din România")+". Întrebările trebuie să fie clare, potrivite vârstei, fiecare cu un singur răspuns corect. Scrie totul în limba română. Răspunde doar cu un array JSON de 5 obiecte, fiecare de forma {\"q\":\"întrebarea\",\"o\":[\"varianta 1\",\"varianta 2\",\"varianta 3\",\"varianta 4\"],\"a\":indexul variantei corecte (0-3),\"e\":\"explicație scurtă, o propoziție\"}.";
@@ -1106,8 +1113,8 @@ var QQ=["Fă-mi un plan pentru azi","Cum câștig mai multe minute?","Mă ajuți
 function renderChat(){
   var log=$("chatlog");if(!log)return;
   var on=S.botOn!==false,ok=on&&!!SM&&!cbusy;
-  $("cin").disabled=!ok;$("csend").disabled=!ok;
-  $("cnote").textContent=!on?"Părintele a oprit asistentul pentru moment.":!SM?"Asistentul nu e disponibil în această vizualizare.":"Timo nu poate aproba cereri și nu schimbă regulile. Pentru asta, întreabă-l pe părinte.";
+  $("cin").disabled=!ok;$("csend").disabled=!ok;$("cin").parentNode.hidden=on&&!SM;
+  $("cnote").textContent=!on?"Părintele a oprit asistentul pentru moment.":!SM?"Timo folosește AI și răspunde doar în versiunea Rhythm deschisă în Claude. Restul aplicației merge oriunde.":"Timo nu poate aproba cereri și nu schimbă regulile. Pentru asta, întreabă-l pe părinte.";
   log.innerHTML="";
   var list=S.chat.length?S.chat:[{r:"a",c:"Salut! Sunt Timo. Te ajut să-ți planifici ziua, să câștigi minute și să faci temele fără grabă. Cu ce începem?"}];
   list.forEach(function(m){var b=el("div","bub "+(m.r==="u"?"me":"bot"),m.c);log.appendChild(b)});
