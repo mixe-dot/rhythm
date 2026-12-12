@@ -338,6 +338,35 @@ main{padding-top:0}
 .pagehead h1{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
 .pagehead .sub{margin-top:4px;font-size:15px}
 .pagehead.swap h1,.pagehead.swap .sub{animation:pageIn .35s var(--ease) both}
+/* Statistics */
+.ov-ico{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#4FC9B8,#3F73E8);box-shadow:0 8px 18px -8px rgba(63,115,232,.6)}
+.ov-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;gap:4px;background:#fff;border:1px solid #EFECFC;border-radius:99px;padding:5px;margin:0 0 14px;box-shadow:var(--shadow)}
+.seg button{flex:1;min-height:40px;border:0;background:none;border-radius:99px;font:600 14px/1 inherit;color:var(--mute);cursor:pointer;transition:background-color .25s,color .25s}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,#6E5DF0,#5341E0);color:#fff;box-shadow:0 8px 16px -8px rgba(83,65,224,.8)}
+.ov-sample{font-size:13px;color:#5B4EDB;background:#F1EEFF;border-radius:14px;padding:9px 12px;margin:-4px 0 14px}
+.ov-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ov-tile{position:relative;border-radius:22px;padding:14px;background:#EEEAFF;animation:rise .45s var(--ease) both}
+.ov-tile:nth-child(2){background:#E7F0FF;animation-delay:.04s}.ov-tile:nth-child(3){background:#E4F6EE;animation-delay:.08s}.ov-tile:nth-child(4){background:#FFF1E4;animation-delay:.12s}
+.ov-tile .ti{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ac);margin-bottom:12px}
+.ov-tile .ti svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ov-tile b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.ov-tile small{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.ov-chg{position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:#fff}
+.ov-chg.up{color:#C2333B}.ov-chg.down{color:#167A55}
+.ov-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.ov-chart{display:block;width:100%;height:190px;overflow:visible}
+.ov-chart text{font-family:inherit;font-size:11px;fill:var(--mute)}
+.ov-chart .tip text{fill:#fff;font-weight:700;font-size:12px}
+.ov-donut{position:relative;width:180px;height:180px;margin:4px auto 14px}
+.ov-donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ov-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ov-center b{font-size:22px;font-weight:800;letter-spacing:-.02em}.ov-center span{font-size:13px;color:var(--mute)}
+.ov-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.ov-legend div{border-left:4px solid var(--c);padding-left:10px}
+.ov-legend small{display:block;font-size:13px;color:var(--mute)}.ov-legend b{font-size:16px;font-variant-numeric:tabular-nums}
+@media (min-width:1000px){#pg-stats:not([hidden]) .seg,#pg-stats:not([hidden]) .ov-sample,#pg-stats:not([hidden]) .ov-tiles{grid-column:1/-1}.ov-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 /* Lavender theme */
 :root{color-scheme:light}
 body{background-color:#F3F1FF;
@@ -453,6 +482,7 @@ Deschide fișierul în <b>Chrome</b> sau <b>Safari</b>, sau atinge <a href="http
   </div>
 
   <button class="tipcard cheer" data-go="chat" type="button"><span class="appicon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 9.2 6.6 4.6l5 2.7A10.4 10.4 0 0 1 16 6.4c1.6 0 3.1.3 4.4.9l5-2.7-1.6 4.6a10.6 10.6 0 0 1 2.7 7.1c0 6.4-4.7 11.2-10.5 11.2S5.5 22.7 5.5 16.3c0-2.7 1-5.2 2.7-7.1z"/><circle cx="11.7" cy="15.4" r="3.5"/><circle cx="20.3" cy="15.4" r="3.5"/><circle cx="11.7" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="20.3" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><path d="m14.6 19.8 1.4 1.7 1.4-1.7"/></svg></span><span class="grow"><b>Sfatul lui Timo</b><span id="cheer" role="status"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="tipcard" data-go="stats" type="button" id="statsEntry"><span class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><span class="grow"><b>Statistici</b><span id="statsTeaser">Media zilnică și tiparele tale</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <div class="card" id="locchild"><h2>📍 Locația mea</h2><div class="sub" id="locchildtxt" style="margin-bottom:10px"></div><button class="cta alt" id="locshare"></button></div>
   <div class="card"><h2>Vrei minute în plus?</h2><div class="sub" style="margin-bottom:10px">Rezolvă un quiz și primești minute pentru fiecare răspuns corect.</div><button class="cta" data-go="quiz">Fă un quiz</button><button class="cta alt" data-go="act" style="margin-top:8px">Trimite o activitate</button></div>
   <div class="card">
@@ -483,6 +513,7 @@ Deschide fișierul în <b>Chrome</b> sau <b>Safari</b>, sau atinge <a href="http
         <div><small>Limită</small><b id="auLimitTxt">1 h</b></div>
       </div>
       <div class="bar"><i id="auGoal" style="width:0"></i></div>
+      <button class="cta alt" data-go="stats" style="margin-top:14px">Vezi media și statisticile</button>
     </div>
     <div class="empty" id="auLiveOff" hidden></div>
   </div>
@@ -601,6 +632,21 @@ Deschide fișierul în <b>Chrome</b> sau <b>Safari</b>, sau atinge <a href="http
     <div class="sub" style="margin-top:10px">Așa ar arăta pasul de permisiune. În această versiune nu citește nimic.</div>
   </div>
   <button class="cta alt" data-go="act">Înapoi la Automat</button>
+</section>
+<section class="pg" id="pg-stats" hidden>
+  <div class="seg" id="ovSeg" role="group" aria-label="Perioada"></div>
+  <div class="ov-sample" id="ovSample" hidden>Date de exemplu, până când aplicația măsoară cel puțin 3 zile.</div>
+  <div class="ov-tiles" id="ovTiles"></div>
+  <div class="card">
+    <div class="ov-head"><h2 style="margin:0" id="ovChartTitle">Timp pe telefon</h2><span class="sub" id="ovChartUnit">minute pe zi</span></div>
+    <svg class="ov-chart" id="ovChart" role="img" aria-label="Grafic cu timpul pe telefon"></svg>
+  </div>
+  <div class="card">
+    <h2>Pe categorii</h2>
+    <div class="ov-donut"><svg viewBox="0 0 140 140" id="ovDonut" role="img" aria-label="Timp pe categorii"></svg><div class="ov-center"><b id="ovDonutTotal">0 min</b><span>total</span></div></div>
+    <div class="ov-legend" id="ovLegend"></div>
+  </div>
+  <div class="card ov-insight"><h2>Ce observă Rhythm</h2><div class="sub" id="ovInsight" style="font-size:15px;color:var(--ink)"></div></div>
 </section>
 <section class="pg" id="pg-quiz" hidden>
   <div class="card" id="qsetup">
@@ -754,12 +800,12 @@ try{if(window.claude&&claude.use){claude.use("sample").then(function(s){SM=s;ren
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function DEFR(){return[{id:1,t:"sport",n:"Flotări",q:10,u:"flotări",m:5},{id:2,t:"sport",n:"Genuflexiuni",q:20,u:"genuflexiuni",m:5},{id:3,t:"sport",n:"Alergare",q:10,u:"minute",m:15},{id:4,t:"citit",n:"Citit",q:10,u:"pagini",m:10},{id:5,t:"teme",n:"Temă făcută",q:1,u:"temă",m:20},{id:6,t:"treburi",n:"Vase spălate",q:1,u:"dată",m:10}]}
 function rollover(){if(!S.rewards){S.rewards=DEFR();S.rw=0;S.reps=1}if(!S.chat){S.chat=[];S.botOn=true}if(!S.zones){S.zones={home:null,school:null};S.locLog=[];S.locOn=false;S.locAsk=false;S.loc=null;S.zoneNow=""}var t=today();if(S.day===t)return;
-  if(S.day){var gap=Math.round((new Date(t)-new Date(S.day))/864e5);S.hist.push({d:S.day,used:S.used,earned:S.bonus});S.hist=S.hist.slice(-13);S.streak=S.did?(gap===1?S.streak+1:1):0}
+  if(S.day){var gap=Math.round((new Date(t)-new Date(S.day))/864e5);S.hist.push({d:S.day,used:S.used,earned:S.bonus,apps:{video:S.apps.video?S.apps.video.used:0,games:S.apps.games.used,social:S.apps.social.used,edu:S.apps.edu.used}});S.hist=S.hist.slice(-31);S.streak=S.did?(gap===1?S.streak+1:1):0}
   S.day=t;S.used=0;S.bonus=0;S.qearned=0;S.did=false;Object.keys(S.apps).forEach(function(k){S.apps[k].used=0});
   S.autoLog=[];S.autoAlerted=false;S.autoCur=null;var lh=S.hist[S.hist.length-1];if(lh&&S.auto&&S.auto.on&&S.auto.items&&S.auto.items.reports)S.autoLog.push({t:"00:00",k:"reports",x:"Raport zilnic: ieri "+lh.used+" min pe telefon"})}
 function quiet(){if(!S.quiet.on)return false;var h=new Date().getHours(),f=S.quiet.from,t=S.quiet.to;return f>t?(h>=f||h<t):(h>=f&&h<t)}
 var PG_HEAD={act:["Automat","Timpul pe telefon, măsurat singur"],chat:["Timo","Asistentul tău pentru timp"],par:["Părinte","Confirmări, reguli și rapoarte"],
-  quiz:["Quiz","Câștigă minute în plus"],push:["Flotări","Contor cu camera"],prog:["Progres","Nivel, serii și insigne"],acces:["Permisiuni","Ce ar fi necesar pe telefon"]};
+  quiz:["Quiz","Câștigă minute în plus"],push:["Flotări","Contor cu camera"],prog:["Progres","Nivel, serii și insigne"],acces:["Permisiuni","Ce ar fi necesar pe telefon"],stats:["Statistici","Media și tiparele tale"]};
 var lastHead="";
 function setHead(){
   var n=document.body.dataset.page||"home",h=PG_HEAD[n],d=new Date(),hr=d.getHours();
@@ -773,6 +819,7 @@ window.addEventListener("scroll",function(){var b=$("appbar");if(b)b.classList.t
 function render(){
   rollover();
   setHead();
+  if(typeof renderStats==="function")renderStats();
   renderAuto();
   $("howto").hidden=!!(S.xp||(S.reqs&&S.reqs.length)||(S.hist&&S.hist.length));
   var total=S.limit+S.bonus,left=Math.max(0,total-S.used);
@@ -904,7 +951,7 @@ function page(n){
   document.querySelectorAll(".tabs button[data-pg]").forEach(function(b){if(b.dataset.pg===n)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   if(document.body.dataset.page==="push"&&n!=="push"&&window.PushUI)PushUI.stop();
   document.body.dataset.page=n;
-  var ti=0;document.querySelectorAll(".tabs button").forEach(function(b,i){if(b.dataset.pg===({push:"act",quiz:"act",prog:"home",acces:"act"}[n]||n))ti=i});document.querySelector(".tabs").style.setProperty("--i",ti);
+  var ti=0;document.querySelectorAll(".tabs button").forEach(function(b,i){if(b.dataset.pg===({push:"act",quiz:"act",prog:"home",acces:"act",stats:"home"}[n]||n))ti=i});document.querySelector(".tabs").style.setProperty("--i",ti);
   if(n!=="par")S.unlocked=false;
   window.scrollTo(0,0);render();
 }
@@ -1810,6 +1857,94 @@ function renderAuto(){
 }
 $("auMaster").onclick=function(){var a=auState();a.on=!a.on;if(!a.on){auEnd();S.autoCur=null}render();toast(a.on?"Automatizare pornită.":"Automatizare în pauză. Timpul nu se mai măsoară.")};
 AU_TIMER=setInterval(auTick,AU_TICK_MS);
+var OV={range:"week"};
+var OV_RANGES=[["day","Zi"],["week","Săptămână"],["month","Lună"],["all","Total"]];
+var OV_CATS=[["video","Video","#6352EE"],["games","Jocuri","#1E9E6E"],["social","Social","#E07B2E"],["edu","Educative","#3F73E8"]];
+var OV_DOW=["Du","Lu","Ma","Mi","Jo","Vi","Sâ"];
+var OV_ICON={sum:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',avg:'<svg viewBox="0 0 24 24"><path d="M4 17 9 12l4 3 7-8"/></svg>',max:'<svg viewBox="0 0 24 24"><path d="M12 4v16M6 10l6-6 6 6"/></svg>',edu:'<svg viewBox="0 0 24 24"><path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c1.5 1.3 3.2 2 5 2s3.5-.7 5-2v-4.5"/></svg>'};
+function ovIso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function ovDays(){
+  var todayApps={};OV_CATS.forEach(function(c){todayApps[c[0]]=S.apps[c[0]]?S.apps[c[0]].used:0});
+  var real=(S.hist||[]).map(function(h){return{d:h.d,used:h.used||0,apps:h.apps||null}}).concat([{d:S.day||today(),used:S.used,apps:todayApps}]);
+  if(real.length>=3)return{days:real,demo:false};
+  var base=[52,61,44,73,58,66,49,55,70,47,62,57,68,51,45,64,59,72,48,63,54,67,50,60,46,69,56,65,53,58];
+  var out=[],t=new Date();
+  for(var i=29;i>=0;i--){var d=new Date(t);d.setDate(t.getDate()-i);var u=base[29-i];
+    out.push({d:ovIso(d),used:u,apps:{video:Math.round(u*.4),games:Math.round(u*.34),social:u-Math.round(u*.4)-Math.round(u*.34),edu:Math.round(u*.22)}})}
+  return{days:out,demo:true};
+}
+function ovSlice(all,r){var n=r==="day"?1:r==="week"?7:r==="month"?30:all.length;return{cur:all.slice(-n),prev:all.length>n?all.slice(-2*n,-n):[]}}
+function ovSum(a){return a.reduce(function(x,d){return x+d.used},0)}
+function ovLabel(iso,short){var d=new Date(iso+"T12:00:00");return short?OV_DOW[d.getDay()]:(d.getDate()+"."+("0"+(d.getMonth()+1)).slice(-2))}
+function ovSvg(tag,attrs){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+function renderStats(){
+  if(!$("ovSeg"))return;
+  var D=ovDays(),all=D.days,sl=ovSlice(all,OV.range),cur=sl.cur,prev=sl.prev;
+  var seg=$("ovSeg");seg.innerHTML="";
+  OV_RANGES.forEach(function(r){var b=el("button",null,r[1]);b.type="button";b.setAttribute("aria-pressed",r[0]===OV.range);b.onclick=function(){OV.range=r[0];renderStats()};seg.appendChild(b)});
+  $("ovSample").hidden=!D.demo;
+  var sum=ovSum(cur),avg=cur.length?Math.round(sum/cur.length):0,pavg=prev.length?ovSum(prev)/prev.length:null;
+  var chg=pavg?Math.round((avg-pavg)/pavg*100):null;
+  var mx=cur.reduce(function(m,d){return d.used>m.used?d:m},cur[0]||{used:0,d:""});
+  var edu=cur.reduce(function(x,d){return x+(d.apps?d.apps.edu||0:0)},0);
+  // Home teaser
+  var wk=ovSlice(all,"week").cur,wavg=wk.length?Math.round(ovSum(wk)/wk.length):0;
+  var todayUsed=all.length?all[all.length-1].used:S.used;
+  $("statsTeaser").textContent="Media zilnică: "+auFmt(wavg)+" · azi "+auFmt(todayUsed)+(D.demo?" (exemplu)":"");
+  // Tiles
+  var T=$("ovTiles");T.innerHTML="";
+  [["sum","var(--time)",auFmt(sum),OV.range==="day"?"Timp azi":"Timp total",null],
+   ["avg","var(--teme)",auFmt(avg),"Medie zilnică",chg],
+   ["max","var(--sport)",OV.range==="day"?auFmt(S.limit+S.bonus):auFmt(mx.used),OV.range==="day"?"Limita de azi":"Cea mai lungă zi"+(mx.d?" ("+ovLabel(mx.d,cur.length<=7)+")":""),null],
+   ["edu","var(--treburi)",auFmt(edu),"Educative (nu se scad)",null]].forEach(function(t){
+    var d=el("div","ov-tile");var ic=el("span","ti");ic.innerHTML=OV_ICON[t[0]];ic.style.setProperty("--ac",t[1]);d.appendChild(ic);
+    d.appendChild(el("b",null,t[2]));d.appendChild(el("small",null,t[3]));
+    if(t[4]!==null&&t[4]!==undefined){var c=el("span","ov-chg "+(t[4]>0?"up":"down"),(t[4]>0?"+":"")+t[4]+"%");c.title="față de perioada anterioară";d.appendChild(c)}
+    T.appendChild(d)});
+  // Chart
+  var svg=$("ovChart");while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var W=svg.clientWidth||320,H=190,L=34,R=8,Tp=26,B=24,ph=H-Tp-B,pw=W-L-R;
+  var pts;
+  if(OV.range==="day"){$("ovChartTitle").textContent="Azi, pe categorii";$("ovChartUnit").textContent="minute";
+    var t0=cur[0]||{apps:{}};pts=OV_CATS.map(function(c){return{l:c[1],v:(t0.apps&&t0.apps[c[0]])||0,c:c[2]}})}
+  else{$("ovChartTitle").textContent="Timp pe telefon";$("ovChartUnit").textContent="minute pe zi";
+    pts=cur.map(function(d,i){return{l:ovLabel(d.d,cur.length<=7),v:d.used,show:cur.length<=7||i%5===cur.length%5||i===cur.length-1}})}
+  var vmax=Math.max(30,Math.ceil(Math.max.apply(null,pts.map(function(p){return p.v}).concat([0]))/30)*30);
+  [0,.5,1].forEach(function(f){var y=Tp+ph*(1-f);svg.appendChild(ovSvg("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"#EEEBFB","stroke-width":1}));
+    var tx=ovSvg("text",{x:L-8,y:y+4,"text-anchor":"end"});tx.textContent=Math.round(vmax*f);svg.appendChild(tx)});
+  var step=pw/Math.max(1,pts.length),bw=Math.max(4,Math.min(OV.range==="day"?40:18,step*.55)),line=[];
+  pts.forEach(function(p,i){var cx=L+step*(i+.5),h=ph*(p.v/vmax),y=Tp+ph-h,last=i===pts.length-1;
+    svg.appendChild(ovSvg("rect",{x:cx-bw/2,y:y,width:bw,height:Math.max(0,h),rx:Math.min(8,bw/2),fill:p.c||(last?"#6352EE":"#E2DCFF")}));
+    if(p.show!==false){var lx=ovSvg("text",{x:cx,y:H-6,"text-anchor":"middle"});lx.textContent=p.l;svg.appendChild(lx)}
+    line.push([cx,y])});
+  if(OV.range!=="day"&&line.length>1){
+    svg.appendChild(ovSvg("polyline",{points:line.map(function(q){return q.join(",")}).join(" "),fill:"none",stroke:"#6352EE","stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    if(line.length<=10)line.forEach(function(q){svg.appendChild(ovSvg("circle",{cx:q[0],cy:q[1],r:3.5,fill:"#fff",stroke:"#6352EE","stroke-width":2}))})}
+  if(line.length){var lp=line[line.length-1],lv=pts[pts.length-1].v,txt=auFmt(lv),tw=txt.length*7+16,tx0=Math.min(W-R-tw,Math.max(L,lp[0]-tw/2)),ty0=Math.max(0,lp[1]-30);
+    var g=ovSvg("g",{"class":"tip"});g.appendChild(ovSvg("rect",{x:tx0,y:ty0,width:tw,height:22,rx:11,fill:"#1E1B3A"}));
+    var tt=ovSvg("text",{x:tx0+tw/2,y:ty0+15,"text-anchor":"middle"});tt.textContent=txt;g.appendChild(tt);svg.appendChild(g)}
+  svg.setAttribute("aria-label",(OV.range==="day"?"Minute azi pe categorii: ":"Minute pe zi: ")+pts.map(function(p){return p.l+" "+p.v}).join(", "));
+  // Donut
+  var tot={},ttl=0;OV_CATS.forEach(function(c){tot[c[0]]=0});
+  cur.forEach(function(d){if(d.apps)OV_CATS.forEach(function(c){tot[c[0]]+=d.apps[c[0]]||0})});
+  OV_CATS.forEach(function(c){ttl+=tot[c[0]]});
+  var dn=$("ovDonut");while(dn.firstChild)dn.removeChild(dn.firstChild);
+  var r=54,C=2*Math.PI*r,off=0;
+  dn.appendChild(ovSvg("circle",{cx:70,cy:70,r:r,fill:"none",stroke:"#EEEBFB","stroke-width":16}));
+  if(ttl>0)OV_CATS.forEach(function(c){var len=C*tot[c[0]]/ttl;if(len<=0)return;var gap=Math.min(3,len/3);
+    dn.appendChild(ovSvg("circle",{cx:70,cy:70,r:r,fill:"none",stroke:c[2],"stroke-width":16,"stroke-dasharray":Math.max(0,len-gap)+" "+(C-len+gap),"stroke-dashoffset":-off,"stroke-linecap":"butt"}));off+=len});
+  $("ovDonutTotal").textContent=auFmt(ttl);
+  var lg=$("ovLegend");lg.innerHTML="";
+  OV_CATS.forEach(function(c){var d=el("div");d.style.setProperty("--c",c[2]);d.appendChild(el("small",null,c[1]));d.appendChild(el("b",null,auFmt(tot[c[0]])));lg.appendChild(d)});
+  // Insight
+  var top=OV_CATS.slice(0,3).reduce(function(m,c){return tot[c[0]]>tot[m[0]]?c:m},OV_CATS[0]);
+  var msg=OV.range==="day"?("Azi ai "+auFmt(todayUsed)+" pe telefon"+(wavg?", față de media săptămânii de "+auFmt(wavg)+".":".")):
+    ("Media ta zilnică este "+auFmt(avg)+(chg!==null?(chg>0?", cu "+chg+"% mai mult":chg<0?", cu "+(-chg)+"% mai puțin":", la fel")+" decât în perioada anterioară.":"."));
+  if(ttl>0)msg+=" Cel mai mult timp merge pe "+top[1].toLowerCase()+" ("+Math.round(tot[top[0]]/ttl*100)+"%).";
+  $("ovInsight").textContent=msg;
+}
+window.addEventListener("resize",function(){if(document.body.dataset.page==="stats")renderStats()});
+
 $("fab").onclick=function(){page("act");var m=$("manualTools");if(m)m.open=true;var f=$("form");if(f)setTimeout(function(){f.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 render();
 startSync();
