@@ -318,6 +318,8 @@ body{background-color:var(--bg);
     radial-gradient(820px 560px at 40% 118%,rgba(96,72,230,.34),transparent 62%),
     linear-gradient(180deg,#0B1338 0%,#0A0F2E 48%,#130E3C 100%);
   background-attachment:fixed}
+.nojs{margin:4px 0 16px;padding:14px 16px;border-radius:18px;background:rgba(255,138,146,.14);border:1px solid rgba(255,138,146,.45);color:#FFE3E6;font-size:14px;line-height:1.5}
+.nojs b{color:#fff}
 /* App bar */
 main{padding-top:0}
 .appbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -385,6 +387,9 @@ main{padding-top:0}
   <div class="brand"><span class="appicon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 9.2 6.6 4.6l5 2.7A10.4 10.4 0 0 1 16 6.4c1.6 0 3.1.3 4.4.9l5-2.7-1.6 4.6a10.6 10.6 0 0 1 2.7 7.1c0 6.4-4.7 11.2-10.5 11.2S5.5 22.7 5.5 16.3c0-2.7 1-5.2 2.7-7.1z"/><circle cx="11.7" cy="15.4" r="3.5"/><circle cx="20.3" cy="15.4" r="3.5"/><circle cx="11.7" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="20.3" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><path d="m14.6 19.8 1.4 1.7 1.4-1.7"/></svg></span><span class="wordmark">Rhythm</span></div>
   <span class="syncchip" id="syncst" data-state="local" title="Doar pe acest dispozitiv">Local</span>
 </header>
+<noscript><div class="nojs" role="alert"><b>Butoanele nu merg în acest vizualizator.</b>
+Aplicația a fost deschisă într-o previzualizare care nu rulează aplicații (de exemplu, din Fișiere, din e-mail sau dintr-o aplicație de chat).
+Deschide fișierul în <b>Chrome</b> sau <b>Safari</b>, sau intră pe <b>mixe-dot.github.io/rhythm</b>.</div></noscript>
 <div class="pagehead"><h1 id="pgTitle">Bună seara</h1><div class="sub" id="pgSub"></div></div>
 <div class="cheer" id="cheer" role="status"></div>
 
